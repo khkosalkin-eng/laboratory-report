@@ -1,0 +1,1 @@
+Static lab results page.
