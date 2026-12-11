@@ -194,6 +194,7 @@
 
   // Sub-sections inside a group (e.g. the Dengue block under Serology).
   var SUBS = {
+    widal: { km: 'WIDAL', en: 'WIDAL' },
     dengue: { km: 'Dengue', en: 'Dengue' }
   };
 
@@ -204,11 +205,11 @@
 
   // Test definitions, in display and report order.
   var TESTS = [
-    { id: 'widalO', group: 'sero', name: { km: 'Antigen O/TO (Widal)', en: 'Antigen O/TO (Widal)' }, type: 'select',
+    { id: 'widalO', group: 'sero', sub: 'widal', name: { km: 'Antigen O/TO', en: 'Antigen O/TO' }, type: 'select',
       options: ['1/20', '1/40', '1/80', '1/160', '1/320', '1/640', '1/1280'], titer: true,
       ref: { km: '≥ 1/160 = វិជ្ជមាន (ប្តូរតាមមន្ទីរ)', en: '≥ 1/160 = positive (adjust per lab)' },
       judge: function (v) { return titerStatus(v); } },
-    { id: 'widalH', group: 'sero', name: { km: 'Antigen H/TH (Widal)', en: 'Antigen H/TH (Widal)' }, type: 'select',
+    { id: 'widalH', group: 'sero', sub: 'widal', name: { km: 'Antigen H/TH', en: 'Antigen H/TH' }, type: 'select',
       options: ['1/20', '1/40', '1/80', '1/160', '1/320', '1/640', '1/1280'], titer: true,
       ref: { km: '≥ 1/160 = វិជ្ជមាន (ប្តូរតាមមន្ទីរ)', en: '≥ 1/160 = positive (adjust per lab)' },
       judge: function (v) { return titerStatus(v); } },
