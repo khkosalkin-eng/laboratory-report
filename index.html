@@ -269,14 +269,9 @@
         if (n < 7.0) return 'borderline';
         return 'high';
       } },
-    { id: 'chol', group: 'bio', name: { km: 'Total cholesterol', en: 'Total cholesterol' }, type: 'num', unit: 'g/L',
-      ref: { km: '< 2.00 g/L (ល្អ)', en: '< 2.00 g/L (desirable)' },
-      judge: function (v) {
-        var n = num(v);
-        if (n < 2.00) return 'normal';
-        if (n < 2.40) return 'borderline';
-        return 'high';
-      } }
+    { id: 'chol', group: 'bio', name: { km: 'Total cholesterol', en: 'Total cholesterol' }, type: 'num', unit: 'mg/dL',
+      ref: { km: '158 – 235 mg/dL', en: '158 – 235 mg/dL' },
+      judge: function (v) { return range(v, 158, 235); } }
   ];
 
   var STATUS_CLASS = { normal: 'ok', negative: 'ok', low: 'warn', doubtful: 'warn', weak: 'warn', borderline: 'warn',
