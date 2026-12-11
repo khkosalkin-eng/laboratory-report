@@ -30,6 +30,7 @@
   th{font-size:12px;color:var(--muted);font-weight:600}
   tr.grp td{background:#eef4f7;color:var(--brand);font-weight:700;font-size:13px;letter-spacing:.02em;border-bottom:1px solid var(--brand)}
   tr.grp.sub td{background:#fff;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;padding-top:16px;border-bottom:0}
+  #rows.no-hem tr.hem-row{display:none}
   tr.sub-item td:first-child{padding-left:34px}
   .report tr.sub-item td:first-child{padding-left:26px}
   .rp-sh td{font-weight:700;text-decoration:underline;text-underline-offset:4px;padding-top:14px;border-bottom:0;color:var(--ink)}
@@ -371,6 +372,9 @@
     renderHistory();
   }
 
+  // The Hemogram block stays hidden until a photo (or pasted text) is loaded.
+  var hemRevealed = false;
+
   function buildRows() {
     var values = {};
     TESTS.forEach(function (t) {
@@ -380,7 +384,7 @@
     var html = '', lastGroup = null, lastSub = null;
     TESTS.forEach(function (t) {
       if (t.group !== lastGroup) {
-        html += '<tr class="grp"><td colspan="4">' + tx(GROUPS[t.group]) + '</td></tr>';
+        html += '<tr class="grp' + (t.group === 'hem' ? ' hem-row' : '') + '"><td colspan="4">' + tx(GROUPS[t.group]) + '</td></tr>';
         lastGroup = t.group;
         lastSub = null;
       }
@@ -397,10 +401,11 @@
         control = '<div class="num"><input type="text" inputmode="decimal" name="' + t.id + '" placeholder="—">' +
           '<span class="unit">' + t.unit + '</span></div>';
       }
-      html += '<tr' + (t.sub ? ' class="sub-item"' : '') + '><td><b>' + tx(t.name) + '</b></td><td>' + control + '</td><td>' + tx(t.ref) +
+      html += '<tr class="' + (t.group === 'hem' ? 'hem-row' : '') + (t.sub ? ' sub-item' : '') + '"><td><b>' + tx(t.name) + '</b></td><td>' + control + '</td><td>' + tx(t.ref) +
         '</td><td class="st" data-st="' + t.id + '"></td></tr>';
     });
     $('#rows').innerHTML = html;
+    $('#rows').classList.toggle('no-hem', !hemRevealed);
     TESTS.forEach(function (t) {
       if (values[t.id] !== undefined) document.querySelector('[name="' + t.id + '"]').value = values[t.id];
     });
@@ -653,10 +658,16 @@
     return found;
   }
 
+  function revealHem() {
+    hemRevealed = true;
+    $('#rows').classList.remove('no-hem');
+  }
+
   function setOcr(msg) { $('#ocrMsg').textContent = msg; }
 
   function fillHemogramFrom(text) {
     var d = T(), found = parseHemogram(text), n = 0;
+    revealHem();
     Object.keys(found).forEach(function (id) {
       var el = document.querySelector('[name="' + id + '"]');
       if (el) { el.value = found[id]; n++; }
@@ -676,6 +687,7 @@
     img.src = URL.createObjectURL(file);
     img.hidden = false;
     $('#hideImg').hidden = false;
+    revealHem();
     setOcr(d.ocrWait);
     loadTesseract(function (err, Tess) {
       if (err || !Tess) { setOcr(d.ocrFail); return; }
