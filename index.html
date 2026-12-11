@@ -52,6 +52,7 @@
   .item span{color:var(--muted);font-size:13px}
   .item .btns{display:flex;gap:6px}
   .empty{color:var(--muted);font-size:14px}
+  html.en,html.en body,html.en input,html.en select,html.en button,html.en .report{font-family:Arial,Helvetica,"Liberation Sans",sans-serif}
   label.inline{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--ink);font-size:14px}
   label.inline input{width:auto;margin:0}
   .report{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-top:14px;color:#1d2433;font-size:14px;overflow-x:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -286,6 +287,7 @@
   function applyLanguage() {
     var d = T();
     document.documentElement.lang = lang;
+    document.documentElement.classList.toggle('en', lang === 'en');
     document.title = 'Laboratory · ' + (lang === 'km' ? 'មន្ទីរពិសោធន៍' : 'Laboratory');
     $('#t-title').textContent = 'Laboratory · ' + d.title;
     $('#t-sub').textContent = d.sub;
