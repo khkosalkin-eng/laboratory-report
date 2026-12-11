@@ -30,6 +30,8 @@
   th{font-size:12px;color:var(--muted);font-weight:600}
   tr.grp td{background:#eef4f7;color:var(--brand);font-weight:700;font-size:13px;letter-spacing:.02em;border-bottom:1px solid var(--brand)}
   tr.grp.sub td{background:#fff;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;padding-top:16px;border-bottom:0}
+  tr.sub-item td:first-child{padding-left:34px}
+  .report tr.sub-item td:first-child{padding-left:26px}
   .rp-sh td{font-weight:700;text-decoration:underline;text-underline-offset:4px;padding-top:14px;border-bottom:0;color:var(--ink)}
   .unit{color:var(--muted);font-size:13px;margin-left:6px;white-space:nowrap}
   .num{display:flex;align-items:center}
@@ -337,7 +339,7 @@
         control = '<div class="num"><input type="text" inputmode="decimal" name="' + t.id + '" placeholder="—">' +
           '<span class="unit">' + t.unit + '</span></div>';
       }
-      html += '<tr><td><b>' + tx(t.name) + '</b></td><td>' + control + '</td><td>' + tx(t.ref) +
+      html += '<tr' + (t.sub ? ' class="sub-item"' : '') + '><td><b>' + tx(t.name) + '</b></td><td>' + control + '</td><td>' + tx(t.ref) +
         '</td><td class="st" data-st="' + t.id + '"></td></tr>';
     });
     $('#rows').innerHTML = html;
@@ -459,7 +461,7 @@
         rows.map(function (r, i) {
           var prev = i ? subOf(rows[i - 1]) : null, cur = subOf(r);
           var head = (cur && cur !== prev) ? '<tr class="rp-sh"><td colspan="4">' + escapeHtml(tx(SUBS[cur])) + '</td></tr>' : '';
-          return head + '<tr><td>' + escapeHtml(tx(r.name)) + '</td>' +
+          return head + '<tr' + (cur ? ' class="sub-item"' : '') + '><td>' + escapeHtml(tx(r.name)) + '</td>' +
             '<td>' + escapeHtml(r.value) + (r.unit ? '<span class="u">' + escapeHtml(r.unit) + '</span>' : '') + '</td>' +
             '<td><span class="badge ' + STATUS_CLASS[r.status] + '">' + escapeHtml(d.st[r.status]) + '</span></td>' +
             '<td class="ref">' + escapeHtml(tx(r.ref)) + '</td></tr>';
