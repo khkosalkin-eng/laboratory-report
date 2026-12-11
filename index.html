@@ -11,7 +11,8 @@
   :root{--bg:#f4f6f9;--card:#fff;--ink:#1d2433;--muted:#6b7385;--line:#dfe3ea;--brand:#0f6b8c;--ok:#1d7a46;--okbg:#e4f5ea;--warn:#9a6700;--warnbg:#fff4d6;--bad:#b42318;--badbg:#fde8e6}
   *{box-sizing:border-box}
   body{margin:0;font-family:Inter,"Noto Sans Khmer",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
-  header{background:var(--brand);color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+  header{background:radial-gradient(circle at 92% -20%,rgba(255,255,255,.22),transparent 45%),linear-gradient(120deg,#0b5a75 0%,#0f6b8c 55%,#1690b5 100%);color:#fff;padding:18px 22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 6px 18px rgba(15,107,140,.25);position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-30px;top:-40px;width:160px;height:160px;border-radius:50%;border:18px solid rgba(255,255,255,.07);pointer-events:none}
   header h1{margin:0;font-size:20px}
   header p{margin:4px 0 0;opacity:.9;font-size:13px}
   .lang{display:inline-flex;border:1px solid rgba(255,255,255,.6);border-radius:999px;overflow:hidden}
@@ -19,14 +20,18 @@
   .lang button.on{background:#fff;color:var(--brand);font-weight:700}
   main{max-width:960px;margin:20px auto;padding:0 16px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
   main>section{min-width:0}
-  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-  h2{margin:0 0 12px;font-size:16px;color:var(--brand)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 22px;box-shadow:0 1px 2px rgba(29,36,51,.04),0 8px 24px rgba(29,36,51,.05);position:relative}
+  section::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(var(--brand),#33a5c7)}
+  h2{margin:0 0 14px;padding-left:4px;font-size:16px;font-weight:700;color:var(--brand);letter-spacing:.01em}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
   #patient{grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);align-items:end;gap:14px 12px}
   #patient input,#patient select{height:34px;padding:6px 10px}
   #patient input[type=checkbox]{height:auto;width:auto;margin:0}
   .sexbox{display:grid;gap:8px;font-size:13px;color:var(--muted)}
-  .sexbox .chks{display:flex;gap:20px;align-items:center;height:34px}
+  .sexbox .chks{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;min-height:34px}
+  .sexbox .chk{padding:6px 12px 6px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;transition:background .15s,border-color .15s}
+  .sexbox .chk:has(input:checked){background:#e6f1f6;border-color:var(--brand);color:var(--brand);font-weight:600}
+  .sexbox .chk:hover{border-color:#c4cbd7}
   label.chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
   .sexbox input[type=checkbox]{width:16px!important;height:16px!important;margin:0;padding:0;flex:none}
   @media (max-width:640px){#patient{gap:10px 8px;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr)}#patient input,#patient select{height:34px;padding:6px 8px}}
@@ -36,7 +41,8 @@
   table{width:100%;border-collapse:collapse}
   th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
   th{font-size:12px;color:var(--muted);font-weight:600}
-  tr.grp td{background:#eef4f7;color:var(--brand);font-weight:700;font-size:13px;letter-spacing:.02em;border-bottom:1px solid var(--brand)}
+  tr.grp td{background:linear-gradient(90deg,#e6f1f6,#f3f8fb);color:var(--brand);font-weight:700;font-size:13px;letter-spacing:.04em;border-bottom:1px solid var(--brand);padding-top:10px;padding-bottom:10px}
+  .report tr.grp td{background:transparent}
   tr.grp.sub td{background:#fff;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;padding-top:16px;border-bottom:0}
   tr.sub-item td:first-child{padding-left:34px}
   .report tr.sub-item td:first-child{padding-left:26px}
@@ -45,15 +51,22 @@
   .num{display:flex;align-items:center}
   .num input{max-width:130px}
   .st{white-space:nowrap}
-  .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.4;white-space:nowrap}
+  .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
   .ok{background:var(--okbg);color:var(--ok)}
   .warn{background:var(--warnbg);color:var(--warn)}
   .bad{background:var(--badbg);color:var(--bad)}
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
   button{font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-  button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+  button{transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+  button.primary{background:linear-gradient(180deg,#1479a0,var(--brand));border-color:var(--brand);color:#fff;font-weight:600;box-shadow:0 2px 6px rgba(15,107,140,.3)}
   button.danger{color:var(--bad)}
-  button:hover{filter:brightness(.96)}
+  button:hover{filter:brightness(.97);transform:translateY(-1px);box-shadow:0 3px 8px rgba(29,36,51,.1)}
+  button.primary:hover{box-shadow:0 4px 12px rgba(15,107,140,.35)}
+  button:active{transform:translateY(0)}
+  button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  tbody tr:not(.grp):hover td{background:#f7fafc}
+  input:hover,select:hover{border-color:#c4cbd7}
   .msg{font-size:13px;color:var(--muted)}
   .list{display:grid;gap:8px}
   .item{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
@@ -63,10 +76,10 @@
   html.en,html.en body,html.en input,html.en select,html.en button,html.en .report{font-family:Arial,Helvetica,"Liberation Sans",sans-serif}
   label.inline{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--ink);font-size:14px}
   label.inline input{width:auto;margin:0}
-  .report{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-top:14px;color:#1d2433;font-size:14px;overflow-x:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .report{background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:10px;padding:22px 24px;margin-top:14px;box-shadow:0 6px 20px rgba(29,36,51,.06);color:#1d2433;font-size:14px;overflow-x:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .rp-title{font-size:20px;font-weight:700;color:var(--brand)}
   .rp-sub{font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-top:2px}
-  .rp-pt{display:grid;grid-template-columns:max-content 1fr max-content 1fr;gap:7px 16px;margin:16px 0 6px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px}
+  .rp-pt{display:grid;grid-template-columns:max-content 1fr max-content 1fr;gap:7px 16px;margin:16px 0 6px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#f8fbfd,#f3f8fb);font-size:14px}
   .rp-pt b{font-weight:500;color:var(--muted)}
   .rp-grp{font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--brand);margin:20px 0 6px;text-transform:uppercase}
   .report table{width:100%;border-collapse:collapse;font-size:14px}
@@ -77,6 +90,12 @@
   .rp-foot{margin-top:18px;font-size:11px;color:var(--muted)}
   .hidden{display:none}
   .note{font-size:12px;color:var(--muted);margin-top:10px}
+  input[type=checkbox],input[type=radio]{accent-color:var(--brand)}
+  input:focus,select:focus{box-shadow:0 0 0 3px rgba(15,107,140,.18)}
+  .lang button{transition:background .15s,color .15s}
+  .lang button:not(.on):hover{background:rgba(255,255,255,.15)}
+  .item{transition:box-shadow .15s,border-color .15s}
+  .item:hover{border-color:#c4d6df;box-shadow:0 3px 10px rgba(29,36,51,.06)}
   @media (max-width:640px){th:nth-child(3),td:nth-child(3){display:none}}
   @page{size:A4;margin:15mm}
   @media print{
@@ -89,6 +108,9 @@
     .rp-title{font-size:17pt}
     .rp-pt{font-size:10.5pt}
     .report th,.report td{padding:5px 6px}
+    .report{box-shadow:none;border-top-width:3px}
+    .rp-pt{background:none}
+    .badge{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 </style>
 </head>
