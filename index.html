@@ -497,14 +497,14 @@
       if (!rows.length) return;
       html += '<div class="rp-grp">' + escapeHtml(tx(GROUPS[g])) + '</div>' +
         '<table><thead><tr><th>' + escapeHtml(d.test) + '</th><th>' + escapeHtml(d.result) + '</th>' +
-        '<th>' + escapeHtml(d.status) + '</th><th>' + escapeHtml(d.ref) + '</th></tr></thead><tbody>' +
+        '<th>' + escapeHtml(d.ref) + '</th><th>' + escapeHtml(d.status) + '</th></tr></thead><tbody>' +
         rows.map(function (r, i) {
           var prev = i ? subOf(rows[i - 1]) : null, cur = subOf(r);
           var head = (cur && cur !== prev) ? '<tr class="rp-sh"><td colspan="4">' + escapeHtml(tx(SUBS[cur])) + '</td></tr>' : '';
           return head + '<tr' + (cur ? ' class="sub-item"' : '') + '><td>' + escapeHtml(tx(r.name)) + '</td>' +
             '<td>' + escapeHtml(labelFor(r.value)) + (r.unit ? '<span class="u">' + escapeHtml(r.unit) + '</span>' : '') + '</td>' +
-            '<td><span class="badge ' + STATUS_CLASS[r.status] + '">' + escapeHtml(d.st[r.status]) + '</span></td>' +
-            '<td class="ref">' + escapeHtml(tx(r.ref)) + '</td></tr>';
+            '<td class="ref">' + escapeHtml(tx(r.ref)) + '</td>' +
+            '<td><span class="badge ' + STATUS_CLASS[r.status] + '">' + escapeHtml(d.st[r.status]) + '</span></td></tr>';
         }).join('') + '</tbody></table>';
     });
     return html;
