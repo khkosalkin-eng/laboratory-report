@@ -26,6 +26,7 @@
   #patient input,#patient select{height:42px}
   #patient input[type=checkbox]{height:auto;width:auto;margin:0}
   .sexbox{display:grid;gap:8px;font-size:13px;color:var(--muted)}
+  .sexbox .chks{display:flex;gap:20px;align-items:center;height:42px}
   label.chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
   @media (max-width:640px){#patient{gap:10px 8px;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr)}#patient input,#patient select{height:40px;padding:8px}}
   label{display:grid;gap:5px;font-size:13px;color:var(--muted)}
@@ -113,8 +114,10 @@
         <input name="age" type="number" min="0" max="120">
       </label>
       <div class="sexbox"><span id="l-sex"></span>
-        <label class="chk"><input type="checkbox" name="sexM"><span id="l-sexM"></span></label>
-        <label class="chk"><input type="checkbox" name="sexF"><span id="l-sexF"></span></label>
+        <div class="chks">
+          <label class="chk"><input type="checkbox" name="sexM"><span id="l-sexM"></span></label>
+          <label class="chk"><input type="checkbox" name="sexF"><span id="l-sexF"></span></label>
+        </div>
       </div>
     </form>
     <label class="inline"><input type="checkbox" id="showPatient" checked><span id="l-show"></span></label>
