@@ -52,6 +52,8 @@
   .item span{color:var(--muted);font-size:13px}
   .item .btns{display:flex;gap:6px}
   .empty{color:var(--muted);font-size:14px}
+  label.inline{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--ink);font-size:14px}
+  label.inline input{width:auto;margin:0}
   .report{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-top:14px;color:#1d2433;font-size:14px;overflow-x:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .rp-title{font-size:20px;font-weight:700;color:var(--brand)}
   .rp-sub{font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-top:2px}
@@ -113,6 +115,7 @@
         <input name="date" type="date">
       </label>
     </form>
+    <label class="inline"><input type="checkbox" id="showPatient" checked><span id="l-show"></span></label>
   </section>
 
   <section>
@@ -148,7 +151,7 @@
     km: {
       title: 'មន្ទីរពិសោធន៍', sub: 'ប្រព័ន្ធបញ្ចូល និងតាមដានលទ្ធផលការធ្វើតេស្ត',
       patient: 'ព័ត៌មានអ្នកជំងឺ', results: 'លទ្ធផលការធ្វើតេស្ត', history: 'ប្រវត្តិរបាយការណ៍',
-      name: 'ឈ្មោះពេញ *', pid: 'លេខសម្គាល់', age: 'អាយុ (ឆ្នាំ)', sex: 'ភេទ', date: 'កាលបរិច្ឆេទ',
+      name: 'ឈ្មោះពេញ *', pid: 'លេខសម្គាល់', age: 'អាយុ (ឆ្នាំ)', sex: 'ភេទ', date: 'កាលបរិច្ឆេទ', showPt: 'បង្ហាញព័ត៌មានអ្នកជំងឺក្នុងរបាយការណ៍ (ព្រីន)',
       sexOpts: [['', '—'], ['M', 'ប្រុស'], ['F', 'ស្រី']],
       test: 'ការធ្វើតេស្ត', result: 'លទ្ធផល', ref: 'តម្លៃយោង', status: 'ស្ថានភាព',
       note: 'ទុកចន្លោះទទេសម្រាប់ការធ្វើតេស្តដែលមិនបានធ្វើ។ តម្លៃយោងជាតម្លៃទូទៅ សូមប្រៀបធៀបជាមួយស្តង់ដារមន្ទីរពិសោធន៍របស់អ្នក។',
@@ -168,7 +171,7 @@
     en: {
       title: 'Laboratory', sub: 'Entry and tracking of laboratory test results',
       patient: 'Patient information', results: 'Test results', history: 'Saved reports',
-      name: 'Full name *', pid: 'ID / file no.', age: 'Age (years)', sex: 'Sex', date: 'Collection date',
+      name: 'Full name *', pid: 'ID / file no.', age: 'Age (years)', sex: 'Sex', date: 'Collection date', showPt: 'Show patient information on the report (printed)',
       sexOpts: [['', '—'], ['M', 'Male'], ['F', 'Female']],
       test: 'Test', result: 'Result', ref: 'Reference value', status: 'Status',
       note: 'Leave a test blank if it was not performed. Reference values are general; compare them with your laboratory\'s standards.',
@@ -294,6 +297,7 @@
     $('#l-age').textContent = d.age;
     $('#l-sex').textContent = d.sex;
     $('#l-date').textContent = d.date;
+    $('#l-show').textContent = d.showPt;
     var sexSel = document.forms.patient.sex, prev = sexSel.value;
     sexSel.innerHTML = d.sexOpts.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('');
     sexSel.value = prev;
@@ -375,7 +379,7 @@
       results.push({ id: t.id, group: t.group, name: t.name, value: v, unit: t.unit || (t.titer ? 'Titer' : ''),
         ref: t.ref, status: s });
     });
-    return { patient: patient, results: results };
+    return { patient: patient, results: results, showPt: $('#showPatient').checked };
   }
 
   // Report laid out like a lab print-out: grouped sections, aligned colons, values and units.
@@ -390,6 +394,7 @@
       pad(d.rDate, 10) + ': ' + (p.date || '—'),
       ''
     ];
+    if (rep.showPt === false) lines.splice(2, 5);
     if (!rep.results.length) lines.push(d.noResults);
     ['sero', 'bio'].forEach(function (g) {
       var group = rep.results.filter(function (r) {
@@ -449,6 +454,7 @@
       '<div class="rp-pt">' + cells.map(function (c) {
         return '<b>' + escapeHtml(c[0]) + '</b><span>' + escapeHtml(c[1]) + '</span>';
       }).join('') + '</div>';
+    if (rep.showPt === false) html = html.replace(/<div class="rp-pt">[\s\S]*?<\/div>/, '');
     if (!rep.results.length) html += '<p>' + escapeHtml(d.noResults) + '</p>';
     ['sero', 'bio'].forEach(function (g) {
       var rows = rep.results.filter(function (r) {
