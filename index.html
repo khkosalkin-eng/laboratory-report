@@ -28,7 +28,9 @@
   #patient input,#patient select{height:34px;padding:6px 10px}
   #patient input[type=checkbox]{height:auto;width:auto;margin:0}
   .sexbox{display:grid;gap:8px;font-size:13px;color:var(--muted)}
-  .sexbox .chks{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;min-height:34px}
+  .sexbox .chks{display:flex;flex-wrap:nowrap;gap:10px;align-items:center;min-height:34px}
+  @media (max-width:640px){#patient .sexbox{grid-column:1/-1}}
+  @media (max-width:420px){.sexbox .chks{gap:6px}.sexbox .chk{padding:6px 8px 6px 7px;gap:6px;font-size:14px}}
   .sexbox .chk{padding:6px 12px 6px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;transition:background .15s,border-color .15s}
   .sexbox .chk:has(input:checked){background:#e6f1f6;border-color:var(--brand);color:var(--brand);font-weight:600}
   .sexbox .chk:hover{border-color:#c4cbd7}
