@@ -29,6 +29,8 @@
   th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
   th{font-size:12px;color:var(--muted);font-weight:600}
   tr.grp td{background:#eef4f7;color:var(--brand);font-weight:700;font-size:13px;letter-spacing:.02em;border-bottom:1px solid var(--brand)}
+  tr.grp.sub td{background:#fff;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;padding-top:16px;border-bottom:0}
+  .rp-sh td{font-weight:700;text-decoration:underline;text-underline-offset:4px;padding-top:14px;border-bottom:0;color:var(--ink)}
   .unit{color:var(--muted);font-size:13px;margin-left:6px;white-space:nowrap}
   .num{display:flex;align-items:center}
   .num input{max-width:130px}
@@ -188,6 +190,16 @@
     bio:  { km: 'BIOCHEMISTRY / BIOCHIMIE · ជីវគីមី', en: 'BIOCHEMISTRY / BIOCHIMIE' }
   };
 
+  // Sub-sections inside a group (e.g. the Dengue block under Serology).
+  var SUBS = {
+    dengue: { km: 'Dengue', en: 'Dengue' }
+  };
+
+  function subOf(r) {
+    var t = TESTS.filter(function (x) { return x.id === r.id; })[0];
+    return t ? (t.sub || null) : null;
+  }
+
   // Test definitions, in display and report order.
   var TESTS = [
     { id: 'widalO', group: 'sero', name: { km: 'Antigen O/TO (Widal)', en: 'Antigen O/TO (Widal)' }, type: 'select',
@@ -198,13 +210,13 @@
       options: ['1/20', '1/40', '1/80', '1/160', '1/320', '1/640', '1/1280'], titer: true,
       ref: { km: '≥ 1/160 = វិជ្ជមាន (ប្តូរតាមមន្ទីរ)', en: '≥ 1/160 = positive (adjust per lab)' },
       judge: function (v) { return titerStatus(v); } },
-    { id: 'ns1', group: 'sero', name: { km: 'Dengue NS1 antigen', en: 'Dengue NS1 antigen' }, type: 'select',
+    { id: 'ns1', group: 'sero', sub: 'dengue', name: { km: 'NS1 antigen', en: 'NS1 antigen' }, type: 'select',
       options: ['Reaction Negative', 'Reaction Positive'], ref: { km: 'Reaction Negative', en: 'Reaction Negative' },
       judge: function (v) { return /Positive/.test(v) ? 'positive' : 'negative'; } },
-    { id: 'igg', group: 'sero', name: { km: 'Dengue IgG', en: 'Dengue IgG' }, type: 'select',
+    { id: 'igg', group: 'sero', sub: 'dengue', name: { km: 'IgG', en: 'IgG' }, type: 'select',
       options: ['Negative', 'Doubtful', 'Positive'], ref: { km: 'Negative', en: 'Negative' },
       judge: function (v) { return v === 'Positive' ? 'positive' : v === 'Doubtful' ? 'doubtful' : 'negative'; } },
-    { id: 'igm', group: 'sero', name: { km: 'Dengue IgM', en: 'Dengue IgM' }, type: 'select',
+    { id: 'igm', group: 'sero', sub: 'dengue', name: { km: 'IgM', en: 'IgM' }, type: 'select',
       options: ['Negative', 'Doubtful', 'Positive'], ref: { km: 'Negative', en: 'Negative' },
       judge: function (v) { return v === 'Positive' ? 'positive' : v === 'Doubtful' ? 'doubtful' : 'negative'; } },
     { id: 'crp', group: 'sero', name: { km: 'C-Reactive Protein (CRP)', en: 'C-Reactive Protein (CRP)' }, type: 'num', unit: 'mg/dL',
@@ -305,11 +317,16 @@
       var el = document.querySelector('[name="' + t.id + '"]');
       if (el) values[t.id] = el.value;
     });
-    var html = '', lastGroup = null;
+    var html = '', lastGroup = null, lastSub = null;
     TESTS.forEach(function (t) {
       if (t.group !== lastGroup) {
         html += '<tr class="grp"><td colspan="4">' + tx(GROUPS[t.group]) + '</td></tr>';
         lastGroup = t.group;
+        lastSub = null;
+      }
+      if (t.sub !== lastSub) {
+        if (t.sub) html += '<tr class="grp sub"><td colspan="4">' + tx(SUBS[t.sub]) + '</td></tr>';
+        lastSub = t.sub || null;
       }
       var control;
       if (t.type === 'select') {
@@ -379,7 +396,10 @@
       if (!group.length) return;
       lines.push(tx(GROUPS[g]));
       lines.push(rule);
+      var prevSub = null;
       group.forEach(function (r) {
+        if (subOf(r) && subOf(r) !== prevSub) lines.push('  ' + tx(SUBS[subOf(r)]));
+        prevSub = subOf(r);
         lines.push('  ' + pad(tx(r.name), 32) + ' : ' + pad(r.value, 22) + pad(r.unit, 8) +
           '[' + d.st[r.status] + ']');
       });
@@ -436,8 +456,10 @@
       html += '<div class="rp-grp">' + escapeHtml(tx(GROUPS[g])) + '</div>' +
         '<table><thead><tr><th>' + escapeHtml(d.test) + '</th><th>' + escapeHtml(d.result) + '</th>' +
         '<th>' + escapeHtml(d.status) + '</th><th>' + escapeHtml(d.ref) + '</th></tr></thead><tbody>' +
-        rows.map(function (r) {
-          return '<tr><td>' + escapeHtml(tx(r.name)) + '</td>' +
+        rows.map(function (r, i) {
+          var prev = i ? subOf(rows[i - 1]) : null, cur = subOf(r);
+          var head = (cur && cur !== prev) ? '<tr class="rp-sh"><td colspan="4">' + escapeHtml(tx(SUBS[cur])) + '</td></tr>' : '';
+          return head + '<tr><td>' + escapeHtml(tx(r.name)) + '</td>' +
             '<td>' + escapeHtml(r.value) + (r.unit ? '<span class="u">' + escapeHtml(r.unit) + '</span>' : '') + '</td>' +
             '<td><span class="badge ' + STATUS_CLASS[r.status] + '">' + escapeHtml(d.st[r.status]) + '</span></td>' +
             '<td class="ref">' + escapeHtml(tx(r.ref)) + '</td></tr>';
