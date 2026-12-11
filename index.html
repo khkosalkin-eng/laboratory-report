@@ -6,11 +6,11 @@
 <title>Laboratory · មន្ទីរពិសោធន៍</title>
 <meta name="claude:search" content="Laboratory results app in Khmer and English for entering and tracking lab tests: Widal O and H titers, IgG, IgM, dengue NS1, CRP, fasting glucose, uric acid and total cholesterol. Enter patient details, get automatic status, and save or copy reports in a lab-style serology layout. Bilingual interface with a language switch.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#f4f6f9;--card:#fff;--ink:#1d2433;--muted:#6b7385;--line:#dfe3ea;--brand:#0f6b8c;--ok:#1d7a46;--okbg:#e4f5ea;--warn:#9a6700;--warnbg:#fff4d6;--bad:#b42318;--badbg:#fde8e6}
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Noto Sans Khmer",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+  body{margin:0;font-family:Inter,"Noto Sans Khmer",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
   header{background:var(--brand);color:#fff;padding:16px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
   header h1{margin:0;font-size:20px}
   header p{margin:4px 0 0;opacity:.9;font-size:13px}
@@ -48,7 +48,18 @@
   .item span{color:var(--muted);font-size:13px}
   .item .btns{display:flex;gap:6px}
   .empty{color:var(--muted);font-size:14px}
-  pre{white-space:pre;overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace;font-size:13px;line-height:1.6;margin:12px 0 0;color:#1a1a2e}
+  .report{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-top:14px;color:#1d2433;font-size:14px;overflow-x:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rp-title{font-size:20px;font-weight:700;color:var(--brand)}
+  .rp-sub{font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+  .rp-pt{display:grid;grid-template-columns:max-content 1fr max-content 1fr;gap:7px 16px;margin:16px 0 6px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px}
+  .rp-pt b{font-weight:500;color:var(--muted)}
+  .rp-grp{font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--brand);margin:20px 0 6px;text-transform:uppercase}
+  .report table{width:100%;border-collapse:collapse;font-size:14px}
+  .report th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:7px 8px}
+  .report td{padding:8px;border-bottom:1px solid #edf0f4;vertical-align:middle}
+  .report td .u{color:var(--muted);font-size:12px;margin-left:3px}
+  .report td.ref{color:var(--muted);font-size:13px}
+  .rp-foot{margin-top:18px;font-size:11px;color:var(--muted)}
   .hidden{display:none}
   .note{font-size:12px;color:var(--muted);margin-top:10px}
   @media (max-width:640px){th:nth-child(3),td:nth-child(3){display:none}}
@@ -59,7 +70,10 @@
     main{display:block;margin:0;padding:0}
     main>section:has(#preview:not(.hidden)){display:block !important;border:0;padding:0;margin:0}
     main>section:has(#preview:not(.hidden))>*:not(#preview){display:none !important}
-    #preview:not(.hidden){display:block !important;border:0;padding:0;margin:0;font-size:11pt;line-height:1.5;white-space:pre-wrap;overflow:visible}
+    #preview:not(.hidden){display:block !important;border:0;padding:0;margin:0;font-size:10.5pt;overflow:visible}
+    .rp-title{font-size:17pt}
+    .rp-pt{font-size:10.5pt}
+    .report th,.report td{padding:5px 6px}
   }
 </style>
 </head>
@@ -112,7 +126,7 @@
       <button id="clearBtn" type="button"></button>
       <span class="msg" id="msg"></span>
     </div>
-    <pre id="preview" class="hidden"></pre>
+    <div id="preview" class="report hidden"></div>
     <div class="actions hidden" id="previewActions"><button id="copyPreview" type="button"></button></div>
   </section>
 
@@ -400,11 +414,43 @@
 
   var currentPreview = '';
 
-  function showPreview(text) {
-    currentPreview = text;
-    var pre = $('#preview');
-    pre.textContent = text;
-    pre.classList.remove('hidden');
+  // Styled HTML version of the report (for screen and print); copy still uses plain text.
+  function reportHtml(rep) {
+    var d = T(), p = rep.patient;
+    var cells = [
+      [d.rPatient, p.name || '—'], [d.rId, p.pid || '—'],
+      [d.rAge, (p.age || '—') + ' / ' + (d.rSex[p.sex] || '—')], [d.rDate, p.date || '—']
+    ];
+    var html = '<div class="rp-title">' + escapeHtml(d.title) + '</div>' +
+      '<div class="rp-sub">' + escapeHtml(d.report) + '</div>' +
+      '<div class="rp-pt">' + cells.map(function (c) {
+        return '<b>' + escapeHtml(c[0]) + '</b><span>' + escapeHtml(c[1]) + '</span>';
+      }).join('') + '</div>';
+    if (!rep.results.length) html += '<p>' + escapeHtml(d.noResults) + '</p>';
+    ['sero', 'bio'].forEach(function (g) {
+      var rows = rep.results.filter(function (r) {
+        var t = TESTS.filter(function (x) { return x.id === r.id; })[0];
+        return (r.group || (t && t.group)) === g;
+      });
+      if (!rows.length) return;
+      html += '<div class="rp-grp">' + escapeHtml(tx(GROUPS[g])) + '</div>' +
+        '<table><thead><tr><th>' + escapeHtml(d.test) + '</th><th>' + escapeHtml(d.result) + '</th>' +
+        '<th>' + escapeHtml(d.status) + '</th><th>' + escapeHtml(d.ref) + '</th></tr></thead><tbody>' +
+        rows.map(function (r) {
+          return '<tr><td>' + escapeHtml(tx(r.name)) + '</td>' +
+            '<td>' + escapeHtml(r.value) + (r.unit ? '<span class="u">' + escapeHtml(r.unit) + '</span>' : '') + '</td>' +
+            '<td><span class="badge ' + STATUS_CLASS[r.status] + '">' + escapeHtml(d.st[r.status]) + '</span></td>' +
+            '<td class="ref">' + escapeHtml(tx(r.ref)) + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    });
+    return html;
+  }
+
+  function showPreview(rep) {
+    currentPreview = reportText(rep);
+    var box = $('#preview');
+    box.innerHTML = reportHtml(rep);
+    box.classList.remove('hidden');
     $('#previewActions').classList.remove('hidden');
   }
 
@@ -436,7 +482,7 @@
     list.unshift(rep);
     setMsg(storeReports(list) ? d.msgSaved : d.msgSaveFail);
     renderHistory();
-    showPreview(reportText(rep));
+    showPreview(rep);
   });
 
   $('#printBtn').addEventListener('click', function () {
@@ -478,7 +524,7 @@
     var rep = list.filter(function (r) { return r.id === id; })[0];
     if (!rep) return;
     if (btn.getAttribute('data-act') === 'view') {
-      showPreview(reportText(rep));
+      showPreview(rep);
       setMsg(T().msgShown);
       $('#preview').scrollIntoView({ behavior: 'smooth', block: 'center' });
     } else {
