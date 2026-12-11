@@ -24,6 +24,9 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
   #patient{grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);align-items:end;gap:14px 12px}
   #patient input,#patient select{height:42px}
+  #patient input[type=checkbox]{height:auto;width:auto;margin:0}
+  .sexbox{display:grid;gap:8px;font-size:13px;color:var(--muted)}
+  label.chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
   @media (max-width:640px){#patient{gap:10px 8px;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr)}#patient input,#patient select{height:40px;padding:8px}}
   label{display:grid;gap:5px;font-size:13px;color:var(--muted)}
   input,select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
@@ -109,9 +112,10 @@
       <label><span id="l-age"></span>
         <input name="age" type="number" min="0" max="120">
       </label>
-      <label><span id="l-sex"></span>
-        <select name="sex"></select>
-      </label>
+      <div class="sexbox"><span id="l-sex"></span>
+        <label class="chk"><input type="checkbox" name="sexM"><span id="l-sexM"></span></label>
+        <label class="chk"><input type="checkbox" name="sexF"><span id="l-sexF"></span></label>
+      </div>
     </form>
     <label class="inline"><input type="checkbox" id="showPatient" checked><span id="l-show"></span></label>
   </section>
@@ -296,9 +300,8 @@
     $('#l-age').textContent = d.age;
     $('#l-sex').textContent = d.sex;
     $('#l-show').textContent = d.showPt;
-    var sexSel = document.forms.patient.sex, prev = sexSel.value;
-    sexSel.innerHTML = d.sexOpts.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('');
-    sexSel.value = prev;
+    $('#l-sexM').textContent = d.sexOpts[1][1];
+    $('#l-sexF').textContent = d.sexOpts[2][1];
     $('#th-test').textContent = d.test;
     $('#th-result').textContent = d.result;
     $('#th-ref').textContent = d.ref;
@@ -351,7 +354,16 @@
     });
   }
 
-  function currentSex() { return document.forms.patient.sex.value; }
+  function getSex() {
+    if (document.querySelector('[name="sexM"]').checked) return 'M';
+    if (document.querySelector('[name="sexF"]').checked) return 'F';
+    return '';
+  }
+  function setSex(v) {
+    document.querySelector('[name="sexM"]').checked = v === 'M';
+    document.querySelector('[name="sexF"]').checked = v === 'F';
+  }
+  function currentSex() { return getSex(); }
 
   function refreshStatus(t) {
     var input = document.querySelector('[name="' + t.id + '"]');
@@ -367,7 +379,7 @@
 
   function readForm() {
     var f = document.forms.patient;
-    var patient = { name: f.name.value.trim(), age: f.age.value.trim(), sex: f.sex.value };
+    var patient = { name: f.name.value.trim(), age: f.age.value.trim(), sex: getSex() };
     var results = [];
     TESTS.forEach(function (t) {
       var v = document.querySelector('[name="' + t.id + '"]').value.trim();
@@ -528,9 +540,9 @@
   });
 
   $('#clearBtn').addEventListener('click', function () {
-    var sexVal = document.forms.patient.sex.value;
+    var sexVal = getSex();
     document.forms.patient.reset();
-    document.forms.patient.sex.value = sexVal;
+    setSex(sexVal);
     document.querySelectorAll('#rows input, #rows select').forEach(function (el) { el.value = ''; });
     refreshAll();
     $('#preview').classList.add('hidden');
@@ -566,7 +578,14 @@
   }
   $('#rows').addEventListener('input', onRowChange);
   $('#rows').addEventListener('change', onRowChange);
-  document.forms.patient.sex.addEventListener('change', refreshAll);
+  // Sex boxes act like a single choice: ticking one clears the other.
+  document.forms.patient.addEventListener('change', function (e) {
+    if (e.target.name === 'sexM' || e.target.name === 'sexF') {
+      var other = e.target.name === 'sexM' ? 'sexF' : 'sexM';
+      if (e.target.checked) document.querySelector('[name="' + other + '"]').checked = false;
+    }
+    refreshAll();
+  });
 
   applyLanguage();
 })();
