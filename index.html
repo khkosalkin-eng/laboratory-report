@@ -210,11 +210,11 @@
   var TESTS = [
     { id: 'widalO', group: 'sero', sub: 'widal', name: { km: 'Antigen O/TO', en: 'Antigen O/TO' }, type: 'select',
       options: ['1/20', '1/40', '1/80', '1/160', '1/320', '1/640', '1/1280'], titer: true,
-      ref: { km: '≥ 1/160 = វិជ្ជមាន (ប្តូរតាមមន្ទីរ)', en: '≥ 1/160 = positive (adjust per lab)' },
+      ref: { km: '≥ 1/160 = វិជ្ជមាន', en: '≥ 1/160 = positive' },
       judge: function (v) { return titerStatus(v); } },
     { id: 'widalH', group: 'sero', sub: 'widal', name: { km: 'Antigen H/TH', en: 'Antigen H/TH' }, type: 'select',
       options: ['1/20', '1/40', '1/80', '1/160', '1/320', '1/640', '1/1280'], titer: true,
-      ref: { km: '≥ 1/160 = វិជ្ជមាន (ប្តូរតាមមន្ទីរ)', en: '≥ 1/160 = positive (adjust per lab)' },
+      ref: { km: '≥ 1/160 = វិជ្ជមាន', en: '≥ 1/160 = positive' },
       judge: function (v) { return titerStatus(v); } },
     { id: 'ns1', group: 'sero', sub: 'dengue', name: { km: 'NS1 antigen', en: 'NS1 antigen' }, type: 'select',
       options: ['Reaction Negative', 'Reaction Positive'], ref: { km: 'អវិជ្ជមាន', en: 'Reaction Negative' },
