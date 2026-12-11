@@ -30,7 +30,6 @@
   th{font-size:12px;color:var(--muted);font-weight:600}
   tr.grp td{background:#eef4f7;color:var(--brand);font-weight:700;font-size:13px;letter-spacing:.02em;border-bottom:1px solid var(--brand)}
   tr.grp.sub td{background:#fff;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;padding-top:16px;border-bottom:0}
-  #rows.no-hem tr.hem-row{display:none}
   tr.sub-item td:first-child{padding-left:34px}
   .report tr.sub-item td:first-child{padding-left:26px}
   .rp-sh td{font-weight:700;text-decoration:underline;text-underline-offset:4px;padding-top:14px;border-bottom:0;color:var(--ink)}
@@ -122,18 +121,6 @@
 
   <section>
     <h2 id="t-h-results"></h2>
-    <div class="actions" style="margin:0 0 12px">
-      <button id="photoBtn" type="button"></button>
-      <input type="file" id="photoIn" accept="image/*" hidden>
-      <span class="msg" id="ocrMsg"></span>
-      <img id="hemPreview" alt="" hidden style="width:100%;max-height:240px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff">
-      <button id="hideImg" type="button" hidden></button>
-    </div>
-    <details class="paste" style="margin:0 0 12px">
-      <summary id="pasteSum" style="cursor:pointer;color:var(--brand);font-size:14px"></summary>
-      <textarea id="pasteTxt" rows="5" style="width:100%;margin-top:8px;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:8px"></textarea>
-      <div class="actions" style="margin-top:8px"><button id="pasteBtn" type="button"></button></div>
-    </details>
     <div style="overflow-x:auto">
       <table>
         <thead><tr><th id="th-test"></th><th id="th-result"></th><th id="th-ref"></th><th id="th-status"></th></tr></thead>
@@ -170,8 +157,7 @@
       test: 'ការធ្វើតេស្ត', result: 'លទ្ធផល', ref: 'តម្លៃយោង', status: 'ស្ថានភាព',
       note: 'ទុកចន្លោះទទេសម្រាប់ការធ្វើតេស្តដែលមិនបានធ្វើ។ តម្លៃយោងជាតម្លៃទូទៅ សូមប្រៀបធៀបជាមួយស្តង់ដារមន្ទីរពិសោធន៍របស់អ្នក។',
       save: 'រក្សាទុករបាយការណ៍', clear: 'សម្អាតទម្រង់', copy: 'ចម្លងរបាយការណ៍', print: 'រក្សាទុក និងព្រីន (A4)',
-      photo: 'ថតរូបលទ្ធផល Hemogram', hidePhoto: 'លាក់រូប',pasteSum: 'ឬបិទភ្ជាប់អក្សរដែលបានចម្លងពីរូប', pasteFill: 'បំពេញពីអក្សរដែលបានបិទភ្ជាប់', ocrWait: 'កំពុងអានរូប…', ocrDone: 'បានបំពេញតម្លៃ — សូមពិនិត្យឡើងវិញ',
-      ocrFail: 'មិនអាចអានរូបបានទេ។ សូមថតឱ្យច្បាស់ ឬបញ្ចូលដោយដៃ',
+     
       msgPrintFail: 'ព្រីនមិនដំណើរការក្នុងទម្រង់មើលនេះទេ។ សូមចុច Ctrl+P (ឬ ⌘+P លើ Mac) នៅក្នុងកម្មវិធីរុករកពេញ។',
       msgPrintHint: 'បើមិនឃើញបង្អួចព្រីន សូមបើកតំណភ្ជាប់ក្នុង Safari ឬ Chrome ហើយប្រើ Share / ម៉ឺនុយ → Print → Save as PDF។',
       view: 'មើល', del: 'លុប', none: 'មិនទាន់មានរបាយការណ៍ដែលបានរក្សាទុក។',
@@ -192,8 +178,6 @@
       test: 'Test', result: 'Result', ref: 'Reference value', status: 'Status',
       note: 'Leave a test blank if it was not performed. Reference values are general; compare them with your laboratory\'s standards.',
       save: 'Save report', clear: 'Clear form', copy: 'Copy report', print: 'Save & print (A4)',
-      photo: 'Photo Hemogram result', hidePhoto: 'Hide photo',pasteSum: 'Or paste text copied from the photo', pasteFill: 'Fill from pasted text', ocrWait: 'Reading image…', ocrDone: 'Values filled — please check them',
-      ocrFail: 'Could not read the image. Try a clearer photo or type the values.',
       msgPrintFail: 'Printing is blocked in this preview. Press Ctrl+P (⌘+P on Mac) in your full browser tab.',
       msgPrintHint: 'If no print window appears, open this link in Safari or Chrome and use Share / menu → Print → Save as PDF.',
       view: 'View', del: 'Delete', none: 'No saved reports yet.',
@@ -210,8 +194,7 @@
 
   var GROUPS = {
     sero: { km: 'SEROLOGY / SEROLOGIE · សេរ៉ូឡូស៊ី', en: 'SEROLOGY / SEROLOGIE' },
-    bio:  { km: 'BIOCHEMISTRY / BIOCHIMIE · ជីវគីមី', en: 'BIOCHEMISTRY / BIOCHIMIE' },
-    hem:  { km: 'HEMOGRAM · ហេមូក្រាម', en: 'HEMOGRAM' }
+    bio:  { km: 'BIOCHEMISTRY / BIOCHIMIE · ជីវគីមី', en: 'BIOCHEMISTRY / BIOCHIMIE' }
   };
 
   // Sub-sections inside a group (e.g. the Dengue block under Serology).
@@ -262,36 +245,6 @@
         return 'high';
       } }
   ];
-
-  // Hemogram (CBC) parameters and reference ranges, as printed by the analyzer.
-  var HEM_DEF = [
-    ['wbc', 'WBC', '10^3/µL', '4.00 - 10.00', 4.00, 10.00],
-    ['lym_n', 'Lym#', '10^3/µL', '0.80 - 4.00', 0.80, 4.00],
-    ['mid_n', 'Mid#', '10^3/µL', '0.10 - 1.80', 0.10, 1.80],
-    ['neu_n', 'Neu#', '10^3/µL', '2.00 - 7.80', 2.00, 7.80],
-    ['lym_p', 'Lym%', '%', '20.0 - 40.0', 20.0, 40.0],
-    ['mid_p', 'Mid%', '%', '1.0 - 15.0', 1.0, 15.0],
-    ['neu_p', 'Neu%', '%', '50.0 - 70.0', 50.0, 70.0],
-    ['rbc', 'RBC', '10^6/µL', '3.50 - 5.00', 3.50, 5.00],
-    ['hgb', 'HGB', 'g/dL', '11.0 - 15.0', 11.0, 15.0],
-    ['hct', 'HCT', '%', '37.0 - 47.0', 37.0, 47.0],
-    ['mcv', 'MCV', 'fL', '80.0 - 100.0', 80.0, 100.0],
-    ['mch', 'MCH', 'pg', '27.0 - 34.0', 27.0, 34.0],
-    ['mchc', 'MCHC', 'g/dL', '32.0 - 36.0', 32.0, 36.0],
-    ['rdwcv', 'RDW-CV', '%', '11.0 - 16.0', 11.0, 16.0],
-    ['rdwsd', 'RDW-SD', 'fL', '35.0 - 56.0', 35.0, 56.0],
-    ['plt', 'PLT', '10^3/µL', '150 - 400', 150, 400],
-    ['mpv', 'MPV', 'fL', '6.5 - 12.0', 6.5, 12.0],
-    ['pdw', 'PDW', '', '9.0 - 17.0', 9.0, 17.0],
-    ['pct', 'PCT', 'mL/L', '1.08 - 2.82', 1.08, 2.82],
-    ['plcr', 'P-LCR', '%', '11.0 - 45.0', 11.0, 45.0]
-  ];
-  // Put Hemogram first: unshift in reverse so the original order is kept.
-  HEM_DEF.slice().reverse().forEach(function (h) {
-    TESTS.unshift({ id: 'h_' + h[0], group: 'hem', name: { km: h[1], en: h[1] }, type: 'num', unit: h[2],
-      ref: { km: h[3], en: h[3] },
-      judge: function (v) { return range(v, h[4], h[5]); } });
-  });
 
   var STATUS_CLASS = { normal: 'ok', negative: 'ok', low: 'warn', doubtful: 'warn', weak: 'warn', borderline: 'warn',
     high: 'bad', positive: 'bad' };
@@ -359,10 +312,6 @@
     $('#saveBtn').textContent = d.save;
     $('#clearBtn').textContent = d.clear;
     $('#printBtn').textContent = d.print;
-    $('#photoBtn').textContent = d.photo;
-    $('#pasteSum').textContent = d.pasteSum;
-    $('#hideImg').textContent = d.hidePhoto;
-    $('#pasteBtn').textContent = d.pasteFill;
     $('#copyPreview').textContent = d.copy;
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-lang') === lang);
@@ -371,9 +320,6 @@
     refreshAll();
     renderHistory();
   }
-
-  // The Hemogram block stays hidden until a photo (or pasted text) is loaded.
-  var hemRevealed = false;
 
   function buildRows() {
     var values = {};
@@ -384,7 +330,7 @@
     var html = '', lastGroup = null, lastSub = null;
     TESTS.forEach(function (t) {
       if (t.group !== lastGroup) {
-        html += '<tr class="grp' + (t.group === 'hem' ? ' hem-row' : '') + '"><td colspan="4">' + tx(GROUPS[t.group]) + '</td></tr>';
+        html += '<tr class="grp"><td colspan="4">' + tx(GROUPS[t.group]) + '</td></tr>';
         lastGroup = t.group;
         lastSub = null;
       }
@@ -401,11 +347,10 @@
         control = '<div class="num"><input type="text" inputmode="decimal" name="' + t.id + '" placeholder="—">' +
           '<span class="unit">' + t.unit + '</span></div>';
       }
-      html += '<tr class="' + (t.group === 'hem' ? 'hem-row' : '') + (t.sub ? ' sub-item' : '') + '"><td><b>' + tx(t.name) + '</b></td><td>' + control + '</td><td>' + tx(t.ref) +
+      html += '<tr' + (t.sub ? ' class="sub-item"' : '') + '><td><b>' + tx(t.name) + '</b></td><td>' + control + '</td><td>' + tx(t.ref) +
         '</td><td class="st" data-st="' + t.id + '"></td></tr>';
     });
     $('#rows').innerHTML = html;
-    $('#rows').classList.toggle('no-hem', !hemRevealed);
     TESTS.forEach(function (t) {
       if (values[t.id] !== undefined) document.querySelector('[name="' + t.id + '"]').value = values[t.id];
     });
@@ -454,7 +399,7 @@
     ];
     if (rep.showPt === false) lines.splice(2, 5);
     if (!rep.results.length) lines.push(d.noResults);
-    ['hem', 'sero', 'bio'].forEach(function (g) {
+    ['sero', 'bio'].forEach(function (g) {
       var group = rep.results.filter(function (r) {
         var t = TESTS.filter(function (x) { return x.id === r.id; })[0];
         return (r.group || (t && t.group)) === g;
@@ -514,7 +459,7 @@
       }).join('') + '</div>';
     if (rep.showPt === false) html = html.replace(/<div class="rp-pt">[\s\S]*?<\/div>/, '');
     if (!rep.results.length) html += '<p>' + escapeHtml(d.noResults) + '</p>';
-    ['hem', 'sero', 'bio'].forEach(function (g) {
+    ['sero', 'bio'].forEach(function (g) {
       var rows = rep.results.filter(function (r) {
         var t = TESTS.filter(function (x) { return x.id === r.id; })[0];
         return (r.group || (t && t.group)) === g;
@@ -630,89 +575,6 @@
   $('#rows').addEventListener('input', onRowChange);
   $('#rows').addEventListener('change', onRowChange);
   document.forms.patient.sex.addEventListener('change', refreshAll);
-
-  // ---- Hemogram from a photo: read text on the device, then fill matching fields ----
-  var TESS_SRC = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
-
-  function loadTesseract(cb) {
-    if (window.Tesseract) return cb(null, window.Tesseract);
-    var s = document.createElement('script');
-    s.src = TESS_SRC;
-    s.onload = function () { cb(null, window.Tesseract); };
-    s.onerror = function () { cb(new Error('load failed')); };
-    document.head.appendChild(s);
-  }
-
-  function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\#%\/-]/g, '\\$&'); }
-
-  // Finds "NAME  [H|L]  value" on each line; the first number after the name is the result.
-  function parseHemogram(text) {
-    var found = {}, lines = String(text).split(/\r?\n/);
-    HEM_DEF.forEach(function (h) {
-      var re = new RegExp('(^|\\s)' + escapeRe(h[1]) + '\\s+(?:[HL]\\s+)?(\\d+(?:\\.\\d+)?)', 'i');
-      for (var i = 0; i < lines.length; i++) {
-        var m = lines[i].match(re);
-        if (m) { found['h_' + h[0]] = m[2]; break; }
-      }
-    });
-    return found;
-  }
-
-  function revealHem() {
-    hemRevealed = true;
-    $('#rows').classList.remove('no-hem');
-  }
-
-  function setOcr(msg) { $('#ocrMsg').textContent = msg; }
-
-  function fillHemogramFrom(text) {
-    var d = T(), found = parseHemogram(text), n = 0;
-    revealHem();
-    Object.keys(found).forEach(function (id) {
-      var el = document.querySelector('[name="' + id + '"]');
-      if (el) { el.value = found[id]; n++; }
-    });
-    refreshAll();
-    setOcr(n ? d.ocrDone : d.ocrFail);
-  }
-
-  $('#pasteBtn').addEventListener('click', function () {
-    fillHemogramFrom($('#pasteTxt').value);
-  });
-
-  function fillFromPhoto(file) {
-    var d = T();
-    var img = $('#hemPreview');
-    if (img.src && img.src.indexOf('blob:') === 0) URL.revokeObjectURL(img.src);
-    img.src = URL.createObjectURL(file);
-    img.hidden = false;
-    $('#hideImg').hidden = false;
-    revealHem();
-    setOcr(d.ocrWait);
-    loadTesseract(function (err, Tess) {
-      if (err || !Tess) { setOcr(d.ocrFail); return; }
-      Tess.recognize(file, 'eng').then(function (res) {
-        var found = parseHemogram(res.data.text), n = 0;
-        Object.keys(found).forEach(function (id) {
-          var el = document.querySelector('[name="' + id + '"]');
-          if (el) { el.value = found[id]; n++; }
-        });
-        refreshAll();
-        setOcr(n ? d.ocrDone : d.ocrFail);
-      }, function () { setOcr(d.ocrFail); });
-    });
-  }
-
-  $('#photoBtn').addEventListener('click', function () { $('#photoIn').click(); });
-  $('#hideImg').addEventListener('click', function () {
-    $('#hemPreview').hidden = true;
-    this.hidden = true;
-  });
-  $('#photoIn').addEventListener('change', function (e) {
-    var f = e.target.files && e.target.files[0];
-    if (f) fillFromPhoto(f);
-    e.target.value = '';
-  });
 
   applyLanguage();
 })();
