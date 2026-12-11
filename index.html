@@ -278,8 +278,9 @@
     ['pct', 'PCT', 'mL/L', '1.08 - 2.82', 1.08, 2.82],
     ['plcr', 'P-LCR', '%', '11.0 - 45.0', 11.0, 45.0]
   ];
-  HEM_DEF.forEach(function (h) {
-    TESTS.push({ id: 'h_' + h[0], group: 'hem', name: { km: h[1], en: h[1] }, type: 'num', unit: h[2],
+  // Put Hemogram first: unshift in reverse so the original order is kept.
+  HEM_DEF.slice().reverse().forEach(function (h) {
+    TESTS.unshift({ id: 'h_' + h[0], group: 'hem', name: { km: h[1], en: h[1] }, type: 'num', unit: h[2],
       ref: { km: h[3], en: h[3] },
       judge: function (v) { return range(v, h[4], h[5]); } });
   });
@@ -438,7 +439,7 @@
     ];
     if (rep.showPt === false) lines.splice(2, 5);
     if (!rep.results.length) lines.push(d.noResults);
-    ['sero', 'bio', 'hem'].forEach(function (g) {
+    ['hem', 'sero', 'bio'].forEach(function (g) {
       var group = rep.results.filter(function (r) {
         var t = TESTS.filter(function (x) { return x.id === r.id; })[0];
         return (r.group || (t && t.group)) === g;
@@ -498,7 +499,7 @@
       }).join('') + '</div>';
     if (rep.showPt === false) html = html.replace(/<div class="rp-pt">[\s\S]*?<\/div>/, '');
     if (!rep.results.length) html += '<p>' + escapeHtml(d.noResults) + '</p>';
-    ['sero', 'bio', 'hem'].forEach(function (g) {
+    ['hem', 'sero', 'bio'].forEach(function (g) {
       var rows = rep.results.filter(function (r) {
         var t = TESTS.filter(function (x) { return x.id === r.id; })[0];
         return (r.group || (t && t.group)) === g;
