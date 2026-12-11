@@ -125,6 +125,7 @@
       <button id="photoBtn" type="button"></button>
       <input type="file" id="photoIn" accept="image/*" hidden>
       <span class="msg" id="ocrMsg"></span>
+      <img id="hemPreview" alt="" hidden style="width:100%;max-height:240px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff">
     </div>
     <details class="paste" style="margin:0 0 12px">
       <summary id="pasteSum" style="cursor:pointer;color:var(--brand);font-size:14px"></summary>
@@ -668,6 +669,10 @@
 
   function fillFromPhoto(file) {
     var d = T();
+    var img = $('#hemPreview');
+    if (img.src && img.src.indexOf('blob:') === 0) URL.revokeObjectURL(img.src);
+    img.src = URL.createObjectURL(file);
+    img.hidden = false;
     setOcr(d.ocrWait);
     loadTesseract(function (err, Tess) {
       if (err || !Tess) { setOcr(d.ocrFail); return; }
