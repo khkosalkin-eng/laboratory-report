@@ -258,8 +258,14 @@
       ref: { km: '0.0 – 6.0 mg/dL', en: '0.0 – 6.0 mg/dL' },
       judge: function (v) { return range(v, 0.0, 6.0); } },
     { id: 'glyc', group: 'bio', name: { km: 'Fasting glucose', en: 'Fasting glucose' }, type: 'num', unit: 'mg/dL',
-      ref: { km: '80 – 125 mg/dL (មុនអាហារ)', en: '80 – 125 mg/dL (fasting)' },
-      judge: function (v) { return range(v, 80, 125); } },
+      ref: { km: '80–99 ល្អ · 100–124 ត្រៀមលើស · លើ 125 លើស mg/dL (មុនអាហារ)', en: '80–99 normal · 100–124 borderline · over 125 high mg/dL (fasting)' },
+      judge: function (v) {
+        var n = num(v);
+        if (n < 80) return 'low';
+        if (n < 100) return 'normal';
+        if (n <= 125) return 'borderline';
+        return 'high';
+      } },
     { id: 'acu', group: 'bio', name: { km: 'Uric acid', en: 'Uric acid' }, type: 'num', unit: 'mg/dL',
       ref: { km: '4.1 – 6.1 mg/dL · លើស 7.0 – 10.5 mg/dL', en: '4.1 – 6.1 mg/dL · High 7.0 – 10.5 mg/dL' },
       judge: function (v) {
