@@ -164,8 +164,8 @@
       msgSaved: 'បានរក្សាទុករបាយការណ៍។', msgSaveFail: 'មិនអាចរក្សាទុកក្នុងកម្មវិធីរុករកនេះបានទេ។ សូមប្រើ «ចម្លងរបាយការណ៍»។',
       msgCleared: 'បានសម្អាតទម្រង់។', msgShown: 'បានបង្ហាញរបាយការណ៍ខាងក្រោម។', msgDeleted: 'បានលុបរបាយការណ៍។',
       msgCopied: 'បានចម្លងរបាយការណ៍។', msgCopyFail: 'មិនអាចចម្លងបានទេ។ សូមជ្រើសអត្ថបទ ហើយចម្លងដោយដៃ។',
-      report: 'LABORATORY TEST REPORT · របាយការណ៍ការធ្វើតេស្តមន្ទីរពិសោធន៍', noResults: '(គ្មានលទ្ធផលដែលបានបញ្ចូល)',
-      rId: 'ID', rAge: 'Age / Sex', rDate: 'Date', rPatient: 'Patient', rSex: {M: 'Male', F: 'Female', '': '—'},
+      report: 'របាយការណ៍ការធ្វើតេស្តមន្ទីរពិសោធន៍', noResults: '(គ្មានលទ្ធផលដែលបានបញ្ចូល)',
+      rId: 'លេខសម្គាល់', rAge: 'អាយុ / ភេទ', rDate: 'កាលបរិច្ឆេទ', rPatient: 'អ្នកជំងឺ', rSex: {M: 'ប្រុស', F: 'ស្រី', '': '—'},
       st: { normal: 'ធម្មតា', low: 'ទាប', high: 'ខ្ពស់', borderline: 'ខ្ពស់ល្មម', positive: 'វិជ្ជមាន', negative: 'អវិជ្ជមាន', doubtful: 'សង្ស័យ', weak: 'ខ្សោយ' }
     },
     en: {
@@ -191,8 +191,8 @@
   };
 
   var GROUPS = {
-    sero: { km: 'SEROLOGY / SEROLOGIE · សេរ៉ូឡូស៊ី', en: 'SEROLOGY / SEROLOGIE' },
-    bio:  { km: 'BIOCHEMISTRY / BIOCHIMIE · ជីវគីមី', en: 'BIOCHEMISTRY / BIOCHIMIE' }
+    sero: { km: 'សេរ៉ូឡូស៊ី', en: 'SEROLOGY / SEROLOGIE' },
+    bio:  { km: 'ជីវគីមី', en: 'BIOCHEMISTRY / BIOCHIMIE' }
   };
 
   // Sub-sections inside a group (e.g. the Dengue block under Serology).
@@ -208,33 +208,33 @@
 
   // Test definitions, in display and report order.
   var TESTS = [
-    { id: 'widalO', group: 'sero', sub: 'widal', name: { km: 'Antigen O/TO', en: 'Antigen O/TO' }, type: 'select',
+    { id: 'widalO', group: 'sero', sub: 'widal', name: { km: 'អង់ទីហ្សែន O/TO', en: 'Antigen O/TO' }, type: 'select',
       options: ['1/20', '1/40', '1/80', '1/160', '1/320', '1/640', '1/1280'], titer: true,
       ref: { km: '≥ 1/160 = វិជ្ជមាន (ប្តូរតាមមន្ទីរ)', en: '≥ 1/160 = positive (adjust per lab)' },
       judge: function (v) { return titerStatus(v); } },
-    { id: 'widalH', group: 'sero', sub: 'widal', name: { km: 'Antigen H/TH', en: 'Antigen H/TH' }, type: 'select',
+    { id: 'widalH', group: 'sero', sub: 'widal', name: { km: 'អង់ទីហ្សែន H/TH', en: 'Antigen H/TH' }, type: 'select',
       options: ['1/20', '1/40', '1/80', '1/160', '1/320', '1/640', '1/1280'], titer: true,
       ref: { km: '≥ 1/160 = វិជ្ជមាន (ប្តូរតាមមន្ទីរ)', en: '≥ 1/160 = positive (adjust per lab)' },
       judge: function (v) { return titerStatus(v); } },
-    { id: 'ns1', group: 'sero', sub: 'dengue', name: { km: 'NS1 antigen', en: 'NS1 antigen' }, type: 'select',
-      options: ['Reaction Negative', 'Reaction Positive'], ref: { km: 'Reaction Negative', en: 'Reaction Negative' },
+    { id: 'ns1', group: 'sero', sub: 'dengue', name: { km: 'អង់ទីហ្សែន NS1', en: 'NS1 antigen' }, type: 'select',
+      options: ['Reaction Negative', 'Reaction Positive'], ref: { km: 'អវិជ្ជមាន', en: 'Reaction Negative' },
       judge: function (v) { return /Positive/.test(v) ? 'positive' : 'negative'; } },
     { id: 'igg', group: 'sero', sub: 'dengue', name: { km: 'IgG', en: 'IgG' }, type: 'select',
-      options: ['Negative', 'Doubtful', 'Positive'], ref: { km: 'Negative', en: 'Negative' },
+      options: ['Negative', 'Doubtful', 'Positive'], ref: { km: 'អវិជ្ជមាន', en: 'Negative' },
       judge: function (v) { return v === 'Positive' ? 'positive' : v === 'Doubtful' ? 'doubtful' : 'negative'; } },
     { id: 'igm', group: 'sero', sub: 'dengue', name: { km: 'IgM', en: 'IgM' }, type: 'select',
-      options: ['Negative', 'Doubtful', 'Positive'], ref: { km: 'Negative', en: 'Negative' },
+      options: ['Negative', 'Doubtful', 'Positive'], ref: { km: 'អវិជ្ជមាន', en: 'Negative' },
       judge: function (v) { return v === 'Positive' ? 'positive' : v === 'Doubtful' ? 'doubtful' : 'negative'; } },
-    { id: 'crp', group: 'sero', name: { km: 'C-Reactive Protein (CRP)', en: 'C-Reactive Protein (CRP)' }, type: 'num', unit: 'mg/dL',
+    { id: 'crp', group: 'sero', name: { km: 'ប្រូតេអ៊ីន C-Reactive (CRP)', en: 'C-Reactive Protein (CRP)' }, type: 'num', unit: 'mg/dL',
       ref: { km: '0.0 – 6.0 mg/dL', en: '0.0 – 6.0 mg/dL' },
       judge: function (v) { return range(v, 0.0, 6.0); } },
-    { id: 'glyc', group: 'bio', name: { km: 'ជាតិស្ករពេលអត់អាហារ · Fasting glucose', en: 'Fasting glucose' }, type: 'num', unit: 'g/L',
+    { id: 'glyc', group: 'bio', name: { km: 'ជាតិស្ករពេលអត់អាហារ', en: 'Fasting glucose' }, type: 'num', unit: 'g/L',
       ref: { km: '0.70 – 1.10 g/L', en: '0.70 – 1.10 g/L' },
       judge: function (v) { return range(v, 0.70, 1.10); } },
-    { id: 'acu', group: 'bio', name: { km: 'អាស៊ីតយូរិក · Uric acid', en: 'Uric acid' }, type: 'num', unit: 'mg/L',
+    { id: 'acu', group: 'bio', name: { km: 'អាស៊ីតយូរិក', en: 'Uric acid' }, type: 'num', unit: 'mg/L',
       ref: { km: 'ប្រុស 35–72 · ស្រី 25–60 mg/L', en: 'Male 35–72 · Female 25–60 mg/L' },
       judge: function (v, ctx) { return ctx.sex === 'F' ? range(v, 25, 60) : range(v, 35, 72); } },
-    { id: 'chol', group: 'bio', name: { km: 'កូលេស្តេរ៉ុលសរុប · Total cholesterol', en: 'Total cholesterol' }, type: 'num', unit: 'g/L',
+    { id: 'chol', group: 'bio', name: { km: 'កូលេស្តេរ៉ុលសរុប', en: 'Total cholesterol' }, type: 'num', unit: 'g/L',
       ref: { km: '< 2.00 g/L (ល្អ)', en: '< 2.00 g/L (desirable)' },
       judge: function (v) {
         var n = num(v);
@@ -408,7 +408,7 @@
       group.forEach(function (r) {
         if (subOf(r) && subOf(r) !== prevSub) lines.push('  ' + tx(SUBS[subOf(r)]));
         prevSub = subOf(r);
-        lines.push('  ' + pad(tx(r.name), 32) + ' : ' + pad(r.value, 22) + pad(r.unit, 8) +
+        lines.push('  ' + pad(tx(r.name), 32) + ' : ' + pad(labelFor(r.value), 22) + pad(r.unit, 8) +
           '[' + d.st[r.status] + ']');
       });
       lines.push('');
@@ -469,7 +469,7 @@
           var prev = i ? subOf(rows[i - 1]) : null, cur = subOf(r);
           var head = (cur && cur !== prev) ? '<tr class="rp-sh"><td colspan="4">' + escapeHtml(tx(SUBS[cur])) + '</td></tr>' : '';
           return head + '<tr' + (cur ? ' class="sub-item"' : '') + '><td>' + escapeHtml(tx(r.name)) + '</td>' +
-            '<td>' + escapeHtml(r.value) + (r.unit ? '<span class="u">' + escapeHtml(r.unit) + '</span>' : '') + '</td>' +
+            '<td>' + escapeHtml(labelFor(r.value)) + (r.unit ? '<span class="u">' + escapeHtml(r.unit) + '</span>' : '') + '</td>' +
             '<td><span class="badge ' + STATUS_CLASS[r.status] + '">' + escapeHtml(d.st[r.status]) + '</span></td>' +
             '<td class="ref">' + escapeHtml(tx(r.ref)) + '</td></tr>';
         }).join('') + '</tbody></table>';
