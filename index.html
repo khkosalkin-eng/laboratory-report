@@ -126,6 +126,7 @@
       <input type="file" id="photoIn" accept="image/*" hidden>
       <span class="msg" id="ocrMsg"></span>
       <img id="hemPreview" alt="" hidden style="width:100%;max-height:240px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff">
+      <button id="hideImg" type="button" hidden></button>
     </div>
     <details class="paste" style="margin:0 0 12px">
       <summary id="pasteSum" style="cursor:pointer;color:var(--brand);font-size:14px"></summary>
@@ -168,7 +169,7 @@
       test: 'ការធ្វើតេស្ត', result: 'លទ្ធផល', ref: 'តម្លៃយោង', status: 'ស្ថានភាព',
       note: 'ទុកចន្លោះទទេសម្រាប់ការធ្វើតេស្តដែលមិនបានធ្វើ។ តម្លៃយោងជាតម្លៃទូទៅ សូមប្រៀបធៀបជាមួយស្តង់ដារមន្ទីរពិសោធន៍របស់អ្នក។',
       save: 'រក្សាទុករបាយការណ៍', clear: 'សម្អាតទម្រង់', copy: 'ចម្លងរបាយការណ៍', print: 'រក្សាទុក និងព្រីន (A4)',
-      photo: 'ថតរូបលទ្ធផល Hemogram', pasteSum: 'ឬបិទភ្ជាប់អក្សរដែលបានចម្លងពីរូប', pasteFill: 'បំពេញពីអក្សរដែលបានបិទភ្ជាប់', ocrWait: 'កំពុងអានរូប…', ocrDone: 'បានបំពេញតម្លៃ — សូមពិនិត្យឡើងវិញ',
+      photo: 'ថតរូបលទ្ធផល Hemogram', hidePhoto: 'លាក់រូប',pasteSum: 'ឬបិទភ្ជាប់អក្សរដែលបានចម្លងពីរូប', pasteFill: 'បំពេញពីអក្សរដែលបានបិទភ្ជាប់', ocrWait: 'កំពុងអានរូប…', ocrDone: 'បានបំពេញតម្លៃ — សូមពិនិត្យឡើងវិញ',
       ocrFail: 'មិនអាចអានរូបបានទេ។ សូមថតឱ្យច្បាស់ ឬបញ្ចូលដោយដៃ',
       msgPrintFail: 'ព្រីនមិនដំណើរការក្នុងទម្រង់មើលនេះទេ។ សូមចុច Ctrl+P (ឬ ⌘+P លើ Mac) នៅក្នុងកម្មវិធីរុករកពេញ។',
       msgPrintHint: 'បើមិនឃើញបង្អួចព្រីន សូមបើកតំណភ្ជាប់ក្នុង Safari ឬ Chrome ហើយប្រើ Share / ម៉ឺនុយ → Print → Save as PDF។',
@@ -190,7 +191,7 @@
       test: 'Test', result: 'Result', ref: 'Reference value', status: 'Status',
       note: 'Leave a test blank if it was not performed. Reference values are general; compare them with your laboratory\'s standards.',
       save: 'Save report', clear: 'Clear form', copy: 'Copy report', print: 'Save & print (A4)',
-      photo: 'Photo Hemogram result', pasteSum: 'Or paste text copied from the photo', pasteFill: 'Fill from pasted text', ocrWait: 'Reading image…', ocrDone: 'Values filled — please check them',
+      photo: 'Photo Hemogram result', hidePhoto: 'Hide photo',pasteSum: 'Or paste text copied from the photo', pasteFill: 'Fill from pasted text', ocrWait: 'Reading image…', ocrDone: 'Values filled — please check them',
       ocrFail: 'Could not read the image. Try a clearer photo or type the values.',
       msgPrintFail: 'Printing is blocked in this preview. Press Ctrl+P (⌘+P on Mac) in your full browser tab.',
       msgPrintHint: 'If no print window appears, open this link in Safari or Chrome and use Share / menu → Print → Save as PDF.',
@@ -359,6 +360,7 @@
     $('#printBtn').textContent = d.print;
     $('#photoBtn').textContent = d.photo;
     $('#pasteSum').textContent = d.pasteSum;
+    $('#hideImg').textContent = d.hidePhoto;
     $('#pasteBtn').textContent = d.pasteFill;
     $('#copyPreview').textContent = d.copy;
     document.querySelectorAll('.lang button').forEach(function (b) {
@@ -673,6 +675,7 @@
     if (img.src && img.src.indexOf('blob:') === 0) URL.revokeObjectURL(img.src);
     img.src = URL.createObjectURL(file);
     img.hidden = false;
+    $('#hideImg').hidden = false;
     setOcr(d.ocrWait);
     loadTesseract(function (err, Tess) {
       if (err || !Tess) { setOcr(d.ocrFail); return; }
@@ -689,6 +692,10 @@
   }
 
   $('#photoBtn').addEventListener('click', function () { $('#photoIn').click(); });
+  $('#hideImg').addEventListener('click', function () {
+    $('#hemPreview').hidden = true;
+    this.hidden = true;
+  });
   $('#photoIn').addEventListener('change', function (e) {
     var f = e.target.files && e.target.files[0];
     if (f) fillFromPhoto(f);
