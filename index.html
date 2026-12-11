@@ -22,7 +22,7 @@
   section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
   h2{margin:0 0 12px;font-size:16px;color:var(--brand)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-  #patient{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:14px 16px}
+  #patient{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:14px 16px}
   #patient label:first-child{grid-column:span 2}
   #patient input,#patient select{height:42px}
   @media (max-width:640px){#patient{grid-template-columns:repeat(2,minmax(0,1fr))}#patient label:first-child{grid-column:1 / -1}}
@@ -107,17 +107,11 @@
       <label><span id="l-name"></span>
         <input name="name" required>
       </label>
-      <label><span id="l-pid"></span>
-        <input name="pid">
-      </label>
       <label><span id="l-age"></span>
         <input name="age" type="number" min="0" max="120">
       </label>
       <label><span id="l-sex"></span>
         <select name="sex"></select>
-      </label>
-      <label><span id="l-date"></span>
-        <input name="date" type="date">
       </label>
     </form>
     <label class="inline"><input type="checkbox" id="showPatient" checked><span id="l-show"></span></label>
@@ -300,10 +294,8 @@
     $('#t-h-results').textContent = d.results;
     $('#t-h-history').textContent = d.history;
     $('#l-name').textContent = d.name;
-    $('#l-pid').textContent = d.pid;
     $('#l-age').textContent = d.age;
     $('#l-sex').textContent = d.sex;
-    $('#l-date').textContent = d.date;
     $('#l-show').textContent = d.showPt;
     var sexSel = document.forms.patient.sex, prev = sexSel.value;
     sexSel.innerHTML = d.sexOpts.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('');
@@ -376,8 +368,7 @@
 
   function readForm() {
     var f = document.forms.patient;
-    var patient = { name: f.name.value.trim(), pid: f.pid.value.trim(), age: f.age.value.trim(),
-      sex: f.sex.value, date: f.date.value };
+    var patient = { name: f.name.value.trim(), age: f.age.value.trim(), sex: f.sex.value };
     var results = [];
     TESTS.forEach(function (t) {
       var v = document.querySelector('[name="' + t.id + '"]').value.trim();
@@ -396,12 +387,10 @@
       d.report,
       rule,
       pad(d.rPatient, 10) + ': ' + (p.name || '—'),
-      pad(d.rId, 10) + ': ' + (p.pid || '—'),
       pad(d.rAge, 10) + ': ' + (p.age || '—') + ' / ' + (d.rSex[p.sex] || '—'),
-      pad(d.rDate, 10) + ': ' + (p.date || '—'),
       ''
     ];
-    if (rep.showPt === false) lines.splice(2, 5);
+    if (rep.showPt === false) lines.splice(2, 3);
     if (!rep.results.length) lines.push(d.noResults);
     ['sero', 'bio'].forEach(function (g) {
       var group = rep.results.filter(function (r) {
@@ -439,7 +428,7 @@
     box.innerHTML = list.map(function (rep) {
       var p = rep.patient;
       return '<div class="item"><div><b>' + escapeHtml(p.name || d.noName) + '</b><br>' +
-        '<span>' + escapeHtml(p.date || '') + ' · ' + rep.results.length + ' ' + d.analyses + '</span></div>' +
+        '<span>' + rep.results.length + ' ' + d.analyses + '</span></div>' +
         '<div class="btns">' +
         '<button data-act="view" data-id="' + rep.id + '">' + d.view + '</button>' +
         '<button data-act="delete" data-id="' + rep.id + '" class="danger">' + d.del + '</button>' +
@@ -453,8 +442,8 @@
   function reportHtml(rep) {
     var d = T(), p = rep.patient;
     var cells = [
-      [d.rPatient, p.name || '—'], [d.rId, p.pid || '—'],
-      [d.rAge, (p.age || '—') + ' / ' + (d.rSex[p.sex] || '—')], [d.rDate, p.date || '—']
+      [d.rPatient, p.name || '—'],
+      [d.rAge, (p.age || '—') + ' / ' + (d.rSex[p.sex] || '—')]
     ];
     var html = '<div class="rp-title">' + escapeHtml(d.title) + '</div>' +
       '<div class="rp-sub">' + escapeHtml(d.report) + '</div>' +
