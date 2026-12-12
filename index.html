@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratory · មន្ទីរពិសោធន៍</title>
 <meta name="claude:search" content="Laboratory results app in Khmer and English for entering and tracking lab tests: Widal O and H titers, IgG, IgM, dengue NS1, CRP, fasting glucose, uric acid and total cholesterol. Enter patient details, get automatic status, and save or copy reports in a lab-style serology layout. Bilingual interface with a language switch.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0f6b8c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Laboratory">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -625,6 +632,13 @@
   });
 
   applyLanguage();
+
+  // Installable app + offline use (only where the page is served over https).
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
 })();
 </script>
 </body>
