@@ -1,7 +1,7 @@
 // Offline cache for the Laboratory app. Network first, so updates reach users
 // as soon as they are online; the cache is only used when the network fails.
-var CACHE = 'laboratory-v2';
-var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg',
+var CACHE = 'laboratory-v3';
+var ASSETS = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {
