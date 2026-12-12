@@ -106,6 +106,21 @@
   html{color-scheme:light}
   select{color-scheme:light;background-color:#fff;color:var(--ink);padding-right:34px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236b7385' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
   select option{background:#fff;color:var(--ink)}
+  /* Custom result picker (replaces the system dropdown in the results table). */
+  .dd{position:relative;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236b7385' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  .dd-native{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+  .dd-btn{width:100%;min-height:40px;display:flex;align-items:center;text-align:left;padding:8px 36px 8px 12px;font-size:15px;font-weight:500;color:var(--ink);background:#fff var(--chev) no-repeat right 12px center;border:1px solid #cfd6e0;border-radius:10px}
+  .dd-btn:hover{background:#fff var(--chev) no-repeat right 12px center;border-color:#b8c2cf}
+  .dd-btn.open,.dd-btn:focus-visible{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(15,107,140,.15)}
+  .dd-val{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dd-val.empty{color:var(--muted);font-weight:400}
+  .dd-menu{position:fixed;z-index:50;max-height:300px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(16,24,40,.18);padding:6px}
+  .dd-menu[hidden]{display:none}
+  .dd-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:8px;background:transparent;font-size:15px;font-weight:400;color:var(--ink);text-align:left;box-shadow:none}
+  .dd-item:hover{background:#f1f6f9;border:0;transform:none;box-shadow:none}
+  .dd-item.on{color:var(--brand);font-weight:600;background:#e9f3f7}
+  .dd-item.on::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);flex:none}
+  .dd-item:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
   input:focus,select:focus{box-shadow:0 0 0 3px rgba(15,107,140,.18)}
   .lang button{transition:background .15s,color .15s}
   .lang button:not(.on):hover{background:rgba(255,255,255,.15)}
@@ -391,9 +406,14 @@
       }
       var control;
       if (t.type === 'select') {
-        control = '<select name="' + t.id + '"><option value="">—</option>' +
+        control = '<div class="dd"><select name="' + t.id + '" class="dd-native" tabindex="-1" aria-hidden="true"><option value="">—</option>' +
           t.options.map(function (o) { return '<option value="' + o + '">' + labelFor(o) + '</option>'; }).join('') +
-          '</select>';
+          '</select>' +
+          '<button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-val"></span></button>' +
+          '<div class="dd-menu" role="listbox" hidden>' +
+          '<button type="button" class="dd-item" role="option" data-v="">—</button>' +
+          t.options.map(function (o) { return '<button type="button" class="dd-item" role="option" data-v="' + o + '">' + labelFor(o) + '</button>'; }).join('') +
+          '</div></div>';
       } else {
         control = '<div class="num"><input type="text" inputmode="decimal" name="' + t.id + '" placeholder="—">' +
           '<span class="unit">' + t.unit + '</span></div>';
@@ -428,7 +448,71 @@
     cell.innerHTML = '<span class="badge ' + STATUS_CLASS[s] + '">' + T().st[s] + '</span>';
   }
 
-  function refreshAll() { TESTS.forEach(refreshStatus); }
+  function refreshAll() { TESTS.forEach(refreshStatus); ddSyncAll(); }
+
+  // Custom result picker: keeps the hidden <select> as the source of truth.
+  function ddClose() {
+    document.querySelectorAll('.dd-menu').forEach(function (m) { m.hidden = true; });
+    document.querySelectorAll('.dd-btn').forEach(function (b) {
+      b.setAttribute('aria-expanded', 'false');
+      b.classList.remove('open');
+    });
+  }
+  function ddSync(dd) {
+    var v = dd.querySelector('select').value;
+    var val = dd.querySelector('.dd-val');
+    val.textContent = v ? labelFor(v) : '—';
+    val.classList.toggle('empty', !v);
+    dd.querySelectorAll('.dd-item').forEach(function (it) {
+      var on = it.getAttribute('data-v') === v;
+      it.classList.toggle('on', on);
+      it.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function ddSyncAll() { document.querySelectorAll('.dd').forEach(ddSync); }
+  function ddOpen(btn, menu) {
+    var r = btn.getBoundingClientRect(), w = Math.max(r.width, 200);
+    menu.style.width = w + 'px';
+    menu.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
+    var below = innerHeight - r.bottom;
+    if (below < 260 && r.top > below) {
+      menu.style.top = 'auto';
+      menu.style.bottom = (innerHeight - r.top + 6) + 'px';
+    } else {
+      menu.style.bottom = 'auto';
+      menu.style.top = (r.bottom + 6) + 'px';
+    }
+    menu.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    btn.classList.add('open');
+    var on = menu.querySelector('.on');
+    if (on) on.scrollIntoView({ block: 'nearest' });
+  }
+  $('#rows').addEventListener('click', function (e) {
+    var btn = e.target.closest('.dd-btn');
+    if (btn) {
+      var menu = btn.parentNode.querySelector('.dd-menu');
+      var wasOpen = !menu.hidden;
+      ddClose();
+      if (!wasOpen) ddOpen(btn, menu);
+      return;
+    }
+    var item = e.target.closest('.dd-item');
+    if (item) {
+      var dd = item.closest('.dd'), sel = dd.querySelector('select');
+      sel.value = item.getAttribute('data-v');
+      ddClose();
+      ddSync(dd);
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+      dd.querySelector('.dd-btn').focus();
+    }
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.dd')) ddClose(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ddClose(); });
+  window.addEventListener('resize', ddClose);
+  window.addEventListener('scroll', function (e) {
+    if (!(e.target && e.target.closest && e.target.closest('.dd-menu'))) ddClose();
+  }, true);
 
   function readForm() {
     var f = document.forms.patient;
