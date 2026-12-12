@@ -358,11 +358,9 @@
   function pad(s, n) { s = String(s); while (s.length < n) s += ' '; return s; }
 
   // Friendly label for a select option (values stay in English for storage).
+  // Result values stay in English (Positive / Negative / Doubtful) in both languages.
   function labelFor(o) {
-    if (/Reaction Positive/.test(o)) return T().st.positive;
-    if (/Reaction Negative/.test(o)) return T().st.negative;
-    var key = { Negative: 'negative', Doubtful: 'doubtful', Positive: 'positive' }[o];
-    return key ? T().st[key] : o;
+    return String(o).replace(/^Reaction /, '');
   }
 
   function applyLanguage() {
