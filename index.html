@@ -102,6 +102,9 @@
   .rp-foot{margin-top:18px;font-size:11px;color:var(--muted)}
   .hidden{display:none}
   .note{font-size:12px;color:var(--muted);margin-top:10px}
+  #splash{position:fixed;inset:0;z-index:200;background:#0d3b4d;transition:opacity .45s ease,visibility .45s;opacity:1}
+  #splash img{width:100%;height:100%;object-fit:cover;display:block}
+  #splash.done{opacity:0;visibility:hidden;pointer-events:none}
   input[type=checkbox],input[type=radio]{accent-color:var(--brand)}
   html{color-scheme:light}
   select{color-scheme:light;background-color:#fff;color:var(--ink);padding-right:34px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236b7385' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
@@ -137,7 +140,7 @@
   @page{size:A4;margin:15mm}
   @media print{
     body{background:#fff}
-    header,main>section{display:none !important}
+    #splash,header,main>section{display:none !important}
     main{display:block;margin:0;padding:0}
     main>section:has(#preview:not(.hidden)){display:block !important;border:0;padding:0;margin:0}
     main>section:has(#preview:not(.hidden))>*:not(#preview){display:none !important}
@@ -152,6 +155,7 @@
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><img src="icons/splash.jpg" alt=""></div>
 <header>
   <div class="brand">
     <img class="logo" src="icons/icon-192.png" alt="">
@@ -762,6 +766,14 @@
   });
 
   applyLanguage();
+
+  // Launch splash: shown briefly, then fades away.
+  var splash = document.getElementById('splash');
+  if (splash) {
+    var hideSplash = function () { setTimeout(function () { splash.classList.add('done'); }, 900); };
+    if (document.readyState === 'complete') hideSplash(); else window.addEventListener('load', hideSplash);
+    splash.addEventListener('click', function () { splash.classList.add('done'); });
+  }
 
   // Installable app + offline use (only where the page is served over https).
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
