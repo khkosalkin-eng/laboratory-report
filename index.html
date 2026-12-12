@@ -18,18 +18,18 @@
   :root{--bg:#f4f6f9;--card:#fff;--ink:#1d2433;--muted:#6b7385;--line:#dfe3ea;--brand:#0f6b8c;--ok:#1d7a46;--okbg:#e4f5ea;--warn:#9a6700;--warnbg:#fff4d6;--bad:#b42318;--badbg:#fde8e6}
   *{box-sizing:border-box}
   body{margin:0;font-family:Inter,"Noto Sans Khmer",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
-  header{background:radial-gradient(circle at 92% -20%,rgba(255,255,255,.22),transparent 45%),linear-gradient(120deg,#0b5a75 0%,#0f6b8c 55%,#1690b5 100%);color:#fff;padding:18px 22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 6px 18px rgba(15,107,140,.25);position:relative;overflow:hidden}
-  header::after{content:"";position:absolute;right:-30px;top:-40px;width:160px;height:160px;border-radius:50%;border:18px solid rgba(255,255,255,.07);pointer-events:none}
-  header h1{margin:0;font-size:20px}
-  header p{margin:4px 0 0;opacity:.9;font-size:13px}
-  .lang{display:inline-flex;border:1px solid rgba(255,255,255,.6);border-radius:999px;overflow:hidden}
-  .lang button{background:transparent;color:#fff;border:0;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
-  .lang button.on{background:#fff;color:var(--brand);font-weight:700}
-  main{max-width:960px;margin:20px auto;padding:0 16px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+  header{background:#0d3b4d;color:#fff;padding:14px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid #1690b5}
+  header .brand{display:flex;align-items:center;gap:14px}
+  header .logo{width:44px;height:44px;border-radius:10px;background:#fff;padding:3px;object-fit:contain;flex:none}
+  header h1{margin:0;font-size:18px;font-weight:700;letter-spacing:.005em}
+  header p{margin:2px 0 0;opacity:.75;font-size:12.5px}
+  .lang{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:3px;gap:3px}
+  .lang button{background:transparent;color:rgba(255,255,255,.85);border:0;border-radius:7px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .lang button.on{background:#fff;color:#0d3b4d;font-weight:600}
+  main{max-width:960px;margin:22px auto;padding:0 16px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
   main>section{min-width:0}
-  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 22px;box-shadow:0 1px 2px rgba(29,36,51,.04),0 8px 24px rgba(29,36,51,.05);position:relative}
-  section::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(var(--brand),#33a5c7)}
-  h2{margin:0 0 14px;padding-left:4px;font-size:16px;font-weight:700;color:var(--brand);letter-spacing:.01em}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px 22px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  h2{margin:0 0 14px;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:.01em;padding-bottom:10px;border-bottom:1px solid var(--line)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
   #patient{grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);align-items:end;gap:14px 12px}
   #patient input,#patient select{height:34px;padding:6px 10px}
@@ -49,8 +49,10 @@
   input:focus,select:focus{outline:2px solid var(--brand);border-color:transparent}
   table{width:100%;border-collapse:collapse}
   th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
-  th{font-size:12px;color:var(--muted);font-weight:600}
-  tr.grp td{background:linear-gradient(90deg,#e6f1f6,#f3f8fb);color:var(--brand);font-weight:700;font-size:13px;letter-spacing:.04em;border-bottom:1px solid var(--brand);padding-top:10px;padding-bottom:10px}
+  th{font-size:12px;color:var(--muted);font-weight:600;background:#f7f9fb;border-bottom:1px solid var(--line)}
+  thead th:first-child{border-top-left-radius:8px}
+  thead th:last-child{border-top-right-radius:8px}
+  tr.grp td{background:#eef4f8;color:#0d3b4d;font-weight:700;font-size:12.5px;letter-spacing:.04em;border-bottom:1px solid #d5e3ec;padding-top:10px;padding-bottom:10px}
   .report tr.grp td{background:transparent}
   tr.grp.sub td{background:#fff;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;padding-top:16px;border-bottom:0}
   tr.sub-item td:first-child{padding-left:34px}
@@ -66,31 +68,31 @@
   .warn{background:var(--warnbg);color:var(--warn)}
   .bad{background:var(--badbg);color:var(--bad)}
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
-  button{font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-  button{transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
-  button.primary{background:linear-gradient(180deg,#1479a0,var(--brand));border-color:var(--brand);color:#fff;font-weight:600;box-shadow:0 2px 6px rgba(15,107,140,.3)}
+  button{font:inherit;font-size:14px;padding:8px 16px;border-radius:10px;border:1px solid #cfd6e0;background:#fff;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+  button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
   button.danger{color:var(--bad)}
-  button:hover{filter:brightness(.97);transform:translateY(-1px);box-shadow:0 3px 8px rgba(29,36,51,.1)}
-  button.primary:hover{box-shadow:0 4px 12px rgba(15,107,140,.35)}
-  button:active{transform:translateY(0)}
+  button:hover{background:#f5f8fa;border-color:#b8c2cf}
+  button.primary:hover{background:#0b5a75;border-color:#0b5a75}
+  button.danger:hover{background:var(--badbg);border-color:#f0b8b2}
   button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-  tbody tr:not(.grp):hover td{background:#f7fafc}
+  tbody tr:not(.grp):hover td{background:#fafcfd}
   input:hover,select:hover{border-color:#c4cbd7}
+  td{padding-top:10px;padding-bottom:10px}
   .msg{font-size:13px;color:var(--muted)}
   .list{display:grid;gap:8px}
-  .item{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .item{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
   .item span{color:var(--muted);font-size:13px}
   .item .btns{display:flex;gap:6px}
   .empty{color:var(--muted);font-size:14px}
   html.en,html.en body,html.en input,html.en select,html.en button,html.en .report{font-family:Arial,Helvetica,"Liberation Sans",sans-serif}
   label.inline{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--ink);font-size:14px}
   label.inline input{width:auto;margin:0}
-  .report{background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:10px;padding:22px 24px;margin-top:14px;box-shadow:0 6px 20px rgba(29,36,51,.06);color:#1d2433;font-size:14px;overflow-x:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .rp-title{font-size:20px;font-weight:700;color:var(--brand)}
+  .report{background:#fff;border:1px solid var(--line);border-top:3px solid #0d3b4d;border-radius:10px;padding:24px 26px;margin-top:14px;color:#1d2433;font-size:14px;overflow-x:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rp-title{font-size:20px;font-weight:700;color:#0d3b4d}
   .rp-sub{font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-top:2px}
-  .rp-pt{display:grid;grid-template-columns:max-content 1fr max-content 1fr;gap:7px 16px;margin:16px 0 6px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#f8fbfd,#f3f8fb);font-size:14px}
+  .rp-pt{display:grid;grid-template-columns:max-content 1fr max-content 1fr;gap:8px 18px;margin:16px 0 6px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:#f7f9fb;font-size:14px}
   .rp-pt b{font-weight:500;color:var(--muted)}
-  .rp-grp{font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--brand);margin:20px 0 6px;text-transform:uppercase}
+  .rp-grp{font-size:12px;font-weight:700;letter-spacing:.05em;color:#0d3b4d;margin:20px 0 6px;text-transform:uppercase}
   .report table{width:100%;border-collapse:collapse;font-size:14px}
   .report th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:7px 8px}
   .report td{padding:8px;border-bottom:1px solid #edf0f4;vertical-align:middle}
@@ -125,9 +127,12 @@
 </head>
 <body>
 <header>
-  <div>
-    <h1 id="t-title"></h1>
-    <p id="t-sub"></p>
+  <div class="brand">
+    <img class="logo" src="icons/icon-192.png" alt="">
+    <div>
+      <h1 id="t-title"></h1>
+      <p id="t-sub"></p>
+    </div>
   </div>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="km">ខ្មែរ</button>
