@@ -9,6 +9,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="theme-color" content="#0f6b8c">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Laboratory">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -102,6 +103,9 @@
   .hidden{display:none}
   .note{font-size:12px;color:var(--muted);margin-top:10px}
   input[type=checkbox],input[type=radio]{accent-color:var(--brand)}
+  html{color-scheme:light}
+  select{color-scheme:light;background-color:#fff;color:var(--ink);padding-right:34px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236b7385' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+  select option{background:#fff;color:var(--ink)}
   input:focus,select:focus{box-shadow:0 0 0 3px rgba(15,107,140,.18)}
   .lang button{transition:background .15s,color .15s}
   .lang button:not(.on):hover{background:rgba(255,255,255,.15)}
