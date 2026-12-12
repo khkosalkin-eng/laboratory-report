@@ -93,6 +93,7 @@
   .rp-sub{font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-top:2px}
   .rp-pt{display:grid;grid-template-columns:max-content 1fr max-content 1fr;gap:8px 18px;margin:16px 0 6px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:#f7f9fb;font-size:14px}
   .rp-pt b{font-weight:500;color:var(--muted)}
+  @media (max-width:480px){.rp-pt{grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;padding:12px 14px}.rp-pt span{overflow-wrap:anywhere}}
   .rp-grp{font-size:12px;font-weight:700;letter-spacing:.05em;color:#0d3b4d;margin:20px 0 6px;text-transform:uppercase}
   .report table{width:100%;border-collapse:collapse;font-size:14px}
   .report th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:7px 8px}
