@@ -121,6 +121,13 @@
   .dd-item.on{color:var(--brand);font-weight:600;background:#e9f3f7}
   .dd-item.on::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);flex:none}
   .dd-item:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+  /* Two-choice tests (Positive / Negative) use side-by-side buttons. */
+  .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:180px}
+  .seg-btn{min-height:40px;padding:8px 10px;border:1px solid #cfd6e0;border-radius:10px;background:#fff;font-size:14px;font-weight:500;color:var(--ink);transition:background .15s,border-color .15s,color .15s}
+  .seg-btn:hover{background:#f7f9fb;border-color:#b8c2cf}
+  .seg-btn.on[data-kind=neg]{background:var(--okbg);border-color:#9fd4b3;color:var(--ok);font-weight:600}
+  .seg-btn.on[data-kind=pos]{background:var(--badbg);border-color:#f0b8b2;color:var(--bad);font-weight:600}
+  .seg-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
   input:focus,select:focus{box-shadow:0 0 0 3px rgba(15,107,140,.18)}
   .lang button{transition:background .15s,color .15s}
   .lang button:not(.on):hover{background:rgba(255,255,255,.15)}
@@ -387,6 +394,17 @@
     renderHistory();
   }
 
+  // Two-option tests show two buttons instead of a dropdown.
+  function segHtml(t) {
+    var sel = '<select name="' + t.id + '" class="dd-native" tabindex="-1" aria-hidden="true"><option value="">—</option>' +
+      t.options.map(function (o) { return '<option value="' + o + '">' + labelFor(o) + '</option>'; }).join('') + '</select>';
+    var btns = t.options.map(function (o) {
+      var kind = /Positive/.test(o) ? 'pos' : 'neg';
+      return '<button type="button" class="seg-btn" data-kind="' + kind + '" data-v="' + o + '" aria-pressed="false">' + labelFor(o) + '</button>';
+    }).join('');
+    return '<div class="seg">' + sel + btns + '</div>';
+  }
+
   function buildRows() {
     var values = {};
     TESTS.forEach(function (t) {
@@ -414,6 +432,7 @@
           '<button type="button" class="dd-item" role="option" data-v="">—</button>' +
           t.options.map(function (o) { return '<button type="button" class="dd-item" role="option" data-v="' + o + '">' + labelFor(o) + '</button>'; }).join('') +
           '</div></div>';
+        if (t.options.length === 2) control = segHtml(t);
       } else {
         control = '<div class="num"><input type="text" inputmode="decimal" name="' + t.id + '" placeholder="—">' +
           '<span class="unit">' + t.unit + '</span></div>';
@@ -469,7 +488,18 @@
       it.setAttribute('aria-selected', on ? 'true' : 'false');
     });
   }
-  function ddSyncAll() { document.querySelectorAll('.dd').forEach(ddSync); }
+  function ddSyncSeg(box) {
+    var v = box.querySelector('select').value;
+    box.querySelectorAll('.seg-btn').forEach(function (b) {
+      var on = b.getAttribute('data-v') === v;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function ddSyncAll() {
+    document.querySelectorAll('.dd').forEach(ddSync);
+    document.querySelectorAll('.seg').forEach(ddSyncSeg);
+  }
   function ddOpen(btn, menu) {
     var r = btn.getBoundingClientRect(), w = Math.max(r.width, 200);
     menu.style.width = w + 'px';
@@ -495,6 +525,14 @@
       var wasOpen = !menu.hidden;
       ddClose();
       if (!wasOpen) ddOpen(btn, menu);
+      return;
+    }
+    var seg = e.target.closest('.seg-btn');
+    if (seg) {
+      var box = seg.parentNode, s = box.querySelector('select'), v = seg.getAttribute('data-v');
+      s.value = (s.value === v) ? '' : v; // tap the same choice again to clear it
+      ddSyncSeg(box);
+      s.dispatchEvent(new Event('change', { bubbles: true }));
       return;
     }
     var item = e.target.closest('.dd-item');
