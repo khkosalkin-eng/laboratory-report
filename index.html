@@ -33,6 +33,25 @@
   #newBtn{position:absolute;top:16px;right:18px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--brand);border-color:#b9d6e2;background:#f3f8fb;z-index:1}
   #newBtn:hover{background:#e6f1f6;border-color:var(--brand)}
   #t-h-patient{padding-right:190px}
+  /* Two-step flow: 1 patient registration, 2 test results. */
+  .steps{display:flex;align-items:center;gap:10px;padding:2px 2px 0}
+  .step{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font-size:14px;font-weight:600}
+  .step .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#eef2f6;color:var(--muted);font-size:13px;font-weight:700}
+  .step.on{border-color:var(--brand);color:#0d3b4d;background:#f3f8fb}
+  .step.on .n{background:var(--brand);color:#fff}
+  .step.done .n{background:var(--okbg);color:var(--ok)}
+  .step:hover{background:#f5f8fa}
+  .step-line{flex:1;max-width:80px;height:2px;border-radius:2px;background:var(--line)}
+  .step-hidden{display:none}
+  .step-actions{justify-content:flex-end;border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+  .step-actions .msg{order:-1;margin-right:auto}
+  #nextBtn{min-width:180px}
+  .ptbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;margin:0 0 16px;border:1px solid #d5e3ec;border-radius:10px;background:#f3f8fb}
+  .ptbar-info{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}
+  .ptbar-label{font-size:12px;color:var(--muted)}
+  .ptbar b{font-size:15px;color:#0d3b4d;overflow-wrap:anywhere}
+  #backBtn{padding:6px 12px;font-size:13px}
+  @media (max-width:640px){#nextBtn{width:100%}.step-actions .msg{order:1;width:100%;margin:0}.step{font-size:13px;padding:5px 12px 5px 5px}}
   @media (max-width:640px){#newBtn{position:static;display:block;width:100%;margin:0 0 14px;padding:9px 12px;font-size:14px}#t-h-patient{padding-right:0}}
   h2{margin:0 0 14px;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:.01em;padding-bottom:10px;border-bottom:1px solid var(--line)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
@@ -133,9 +152,13 @@
   .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:180px}
   .seg-btn{min-height:40px;padding:8px 10px;border:1px solid #cfd6e0;border-radius:10px;background:#fff;font-size:14px;font-weight:500;color:var(--ink);transition:background .15s,border-color .15s,color .15s}
   .seg-btn:hover{background:#f7f9fb;border-color:#b8c2cf}
+  button,.chk{-webkit-tap-highlight-color:transparent}
+  @media (hover:none){.seg-btn:hover{background:#fff;border-color:#cfd6e0}}
   .seg-btn.on[data-kind=neg]{background:var(--okbg);border-color:#9fd4b3;color:var(--ok);font-weight:600}
   .seg-btn.on[data-kind=pos]{background:var(--badbg);border-color:#f0b8b2;color:var(--bad);font-weight:600}
   .seg-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  @media (max-width:420px){.seg{grid-template-columns:1fr}.num{flex-wrap:wrap;row-gap:2px}.num input{width:76px;max-width:76px;min-width:0}.unit{margin-left:4px;font-size:12px}}
+  @media (max-width:640px){.seg{min-width:0;gap:4px}.seg-btn{padding:8px 4px;font-size:13px}#rows td{padding-left:6px;padding-right:6px}tr.sub-item td:first-child{padding-left:18px}.dd-btn{padding-right:28px;background-position:right 8px center}}
   input:focus,select:focus{box-shadow:0 0 0 3px rgba(15,107,140,.18)}
   .lang button{transition:background .15s,color .15s}
   .lang button:not(.on):hover{background:rgba(255,255,255,.15)}
@@ -145,7 +168,7 @@
   @page{size:A4;margin:15mm}
   @media print{
     body{background:#fff}
-    #splash,header,main>section{display:none !important}
+    #splash,header,.steps,main>section{display:none !important}
     main{display:block;margin:0;padding:0}
     main>section:has(#preview:not(.hidden)){display:block !important;border:0;padding:0;margin:0}
     main>section:has(#preview:not(.hidden))>*:not(#preview){display:none !important}
@@ -176,7 +199,13 @@
 </header>
 
 <main>
-  <section>
+  <nav class="steps" aria-label="Steps">
+    <button type="button" class="step" data-step="1"><span class="n">1</span><span id="t-step1"></span></button>
+    <span class="step-line" aria-hidden="true"></span>
+    <button type="button" class="step" data-step="2"><span class="n">2</span><span id="t-step2"></span></button>
+  </nav>
+
+  <section id="secPatient">
     <button id="newBtn" type="button"></button>
     <h2 id="t-h-patient"></h2>
     <form id="patient" class="grid" autocomplete="off">
@@ -194,9 +223,17 @@
       </div>
     </form>
     <label class="inline"><input type="checkbox" id="showPatient" checked><span id="l-show"></span></label>
+    <div class="actions step-actions">
+      <button class="primary" id="nextBtn" type="button"></button>
+      <span class="msg" id="msg1"></span>
+    </div>
   </section>
 
-  <section>
+  <section id="secTests">
+    <div class="ptbar">
+      <div class="ptbar-info"><span class="ptbar-label" id="t-ptbar"></span><b id="ptSum"></b></div>
+      <button id="backBtn" type="button"></button>
+    </div>
     <h2 id="t-h-results"></h2>
     <div style="overflow-x:auto">
       <table>
@@ -215,7 +252,7 @@
     <div class="actions hidden" id="previewActions"><button id="copyPreview" type="button"></button></div>
   </section>
 
-  <section>
+  <section id="secHistory">
     <h2 id="t-h-history"></h2>
     <div id="history" class="list"></div>
   </section>
@@ -234,6 +271,8 @@
       test: 'Test · ការធ្វើតេស្ត', result: 'Result · លទ្ធផល', ref: 'Reference · តម្លៃយោង', status: 'Status · ស្ថានភាព',
       note: 'ទុកចន្លោះទទេសម្រាប់ការធ្វើតេស្តដែលមិនបានធ្វើ។ តម្លៃយោងជាតម្លៃទូទៅ សូមប្រៀបធៀបជាមួយស្តង់ដារមន្ទីរពិសោធន៍របស់អ្នក។',
       newPatient: 'New patient · អ្នកជំងឺថ្មី', msgNew: 'បានចាប់ផ្ដើមអ្នកជំងឺថ្មី។',
+      step1: 'Patient · អ្នកជំងឺ', step2: 'Tests · ការធ្វើតេស្ត',
+      next: 'Next · បន្ទាប់ →', back: '← Back · ត្រឡប់ក្រោយ', ptbar: 'Patient · អ្នកជំងឺ',
       save: 'រក្សាទុករបាយការណ៍', clear: 'សម្អាតទម្រង់', copy: 'ចម្លងរបាយការណ៍', print: 'រក្សាទុក និងព្រីន (A4)',
      
       msgPrintFail: 'ព្រីនមិនដំណើរការក្នុងទម្រង់មើលនេះទេ។ សូមចុច Ctrl+P (ឬ ⌘+P លើ Mac) នៅក្នុងកម្មវិធីរុករកពេញ។',
@@ -256,6 +295,8 @@
       test: 'Test', result: 'Result', ref: 'Reference value', status: 'Status',
       note: 'Leave a test blank if it was not performed. Reference values are general; compare them with your laboratory\'s standards.',
       newPatient: 'New patient', msgNew: 'Ready for a new patient.',
+      step1: 'Patient', step2: 'Tests',
+      next: 'Next →', back: '← Back', ptbar: 'Patient',
       save: 'Save report', clear: 'Clear form', copy: 'Copy report', print: 'Save & print (A4)',
       msgPrintFail: 'Printing is blocked in this preview. Press Ctrl+P (⌘+P on Mac) in your full browser tab.',
       msgPrintHint: 'If no print window appears, open this link in Safari or Chrome and use Share / menu → Print → Save as PDF.',
@@ -394,6 +435,12 @@
     $('#saveBtn').textContent = d.save;
     $('#clearBtn').textContent = d.clear;
     $('#newBtn').textContent = d.newPatient;
+    $('#t-step1').textContent = d.step1;
+    $('#t-step2').textContent = d.step2;
+    $('#nextBtn').textContent = d.next;
+    $('#backBtn').textContent = d.back;
+    $('#t-ptbar').textContent = d.ptbar;
+    updatePtSummary();
     $('#printBtn').textContent = d.print;
     $('#copyPreview').textContent = d.copy;
     document.querySelectorAll('.lang button').forEach(function (b) {
@@ -745,8 +792,49 @@
     ddClose();
     $('#preview').classList.add('hidden');
     $('#previewActions').classList.add('hidden');
-    setMsg(T().msgNew);
+    setMsg('');
+    goStep(1);
+    $('#msg1').textContent = T().msgNew;
     $('[name="name"]').focus();
+  });
+
+  // Two-step flow: page 1 registers the patient, page 2 takes the test results.
+  function updatePtSummary(p) {
+    var d = T(), f = document.forms.patient;
+    p = p || { name: f.name.value.trim(), age: f.age.value.trim(), sex: getSex() };
+    var parts = [p.name || '—'];
+    if (p.age || p.sex) parts.push((p.age || '—') + ' / ' + (d.rSex[p.sex] || '—'));
+    $('#ptSum').textContent = parts.join(' · ');
+  }
+  function goStep(n) {
+    $('#secPatient').classList.toggle('step-hidden', n !== 1);
+    $('#secHistory').classList.toggle('step-hidden', n !== 1);
+    $('#secTests').classList.toggle('step-hidden', n !== 2);
+    document.querySelectorAll('.step').forEach(function (b) {
+      var s = Number(b.getAttribute('data-step'));
+      b.classList.toggle('on', s === n);
+      b.classList.toggle('done', s < n);
+      if (s === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    ddClose();
+    if (n === 2) updatePtSummary();
+    window.scrollTo(0, 0);
+  }
+  function toTests() {
+    if (!document.forms.patient.name.value.trim()) {
+      $('#msg1').textContent = T().msgNameReq;
+      $('[name="name"]').focus();
+      return;
+    }
+    $('#msg1').textContent = '';
+    goStep(2);
+  }
+  $('#nextBtn').addEventListener('click', toTests);
+  $('#backBtn').addEventListener('click', function () { goStep(1); $('[name="name"]').focus(); });
+  document.querySelector('.steps').addEventListener('click', function (e) {
+    var b = e.target.closest('.step');
+    if (!b) return;
+    if (b.getAttribute('data-step') === '2') toTests(); else goStep(1);
   });
 
   $('#copyPreview').addEventListener('click', function () {
@@ -761,6 +849,8 @@
     var rep = list.filter(function (r) { return r.id === id; })[0];
     if (!rep) return;
     if (btn.getAttribute('data-act') === 'view') {
+      goStep(2);
+      updatePtSummary(rep.patient);
       showPreview(rep);
       setMsg(T().msgShown);
       $('#preview').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -787,6 +877,7 @@
   });
 
   applyLanguage();
+  goStep(1);
 
   // Launch splash: shown briefly, then fades away.
   var splash = document.getElementById('splash');
