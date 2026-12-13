@@ -37,16 +37,17 @@
   #patient input{height:34px;padding:6px 10px}
   .sexbox{display:grid;gap:8px;font-size:13px;color:var(--muted)}
   .sexbox .chks{display:flex;flex-wrap:nowrap;gap:10px;align-items:center;min-height:34px}
-  /* Phones: name on its own line, age and sex side by side below it. */
-  @media (max-width:640px){#patient label:first-child{grid-column:1/-1}#patient{align-items:start}.sexbox{gap:5px}.sexbox .chks{height:34px}}
   .sexbox .chk{padding:6px 12px 6px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;transition:background .15s,border-color .15s}
   .sexbox .chk:has(input:checked){background:#e6f1f6;border-color:var(--brand);color:var(--brand);font-weight:600}
   .sexbox .chk:hover{border-color:#c4cbd7}
   label.chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
   #patient .sexbox input{width:16px;height:16px;margin:0;padding:0;flex:none}
-  @media (max-width:640px){#patient{gap:10px 10px;grid-template-columns:72px minmax(0,1fr)}#patient input{height:34px;padding:6px 8px}}
+  /* Phones: name, age and sex stay on one line, as on a computer. */
+  @media (max-width:640px){#patient{column-gap:8px;grid-template-columns:minmax(0,1fr) 52px auto}#patient input{height:34px;padding:6px 8px}.sexbox{gap:5px}.sexbox .chks{gap:6px;height:34px}}
   @media (max-width:420px){.sexbox .chks{gap:6px}.sexbox .chk{padding:6px 8px 6px 7px;gap:6px;font-size:14px}}
-  @media (max-width:360px){#patient{column-gap:8px}.sexbox .chks{gap:5px}.sexbox .chk{padding:6px 7px 6px 6px;gap:5px}}
+  @media (max-width:360px){#patient{column-gap:6px;grid-template-columns:minmax(0,1fr) 44px auto}.sexbox .chks{gap:4px}.sexbox .chk{padding:6px 7px 6px 6px;gap:5px;font-size:13px}}
+  /* Very narrow screens: the name gets its own line so it stays readable. */
+  @media (max-width:359px){#patient{column-gap:8px;grid-template-columns:72px minmax(0,1fr)}#patient label:first-child{grid-column:1/-1}}
   label{display:grid;gap:5px;font-size:13px;color:var(--muted)}
   input{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
   input:focus{outline:2px solid var(--brand);border-color:transparent;box-shadow:0 0 0 3px rgba(15,107,140,.18)}
