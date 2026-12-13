@@ -203,6 +203,7 @@
     <div class="actions">
       <button class="primary" id="saveBtn" type="button"></button>
       <button id="printBtn" type="button"></button>
+      <button id="newBtn" type="button"></button>
       <button id="clearBtn" type="button"></button>
       <span class="msg" id="msg"></span>
     </div>
@@ -228,6 +229,7 @@
       sexOpts: [['', '—'], ['M', 'ប្រុស'], ['F', 'ស្រី']],
       test: 'Test · ការធ្វើតេស្ត', result: 'Result · លទ្ធផល', ref: 'Reference · តម្លៃយោង', status: 'Status · ស្ថានភាព',
       note: 'ទុកចន្លោះទទេសម្រាប់ការធ្វើតេស្តដែលមិនបានធ្វើ។ តម្លៃយោងជាតម្លៃទូទៅ សូមប្រៀបធៀបជាមួយស្តង់ដារមន្ទីរពិសោធន៍របស់អ្នក។',
+      newPatient: 'New patient · អ្នកជំងឺថ្មី', msgNew: 'បានចាប់ផ្ដើមអ្នកជំងឺថ្មី។',
       save: 'រក្សាទុករបាយការណ៍', clear: 'សម្អាតទម្រង់', copy: 'ចម្លងរបាយការណ៍', print: 'រក្សាទុក និងព្រីន (A4)',
      
       msgPrintFail: 'ព្រីនមិនដំណើរការក្នុងទម្រង់មើលនេះទេ។ សូមចុច Ctrl+P (ឬ ⌘+P លើ Mac) នៅក្នុងកម្មវិធីរុករកពេញ។',
@@ -249,6 +251,7 @@
       sexOpts: [['', '—'], ['M', 'Male'], ['F', 'Female']],
       test: 'Test', result: 'Result', ref: 'Reference value', status: 'Status',
       note: 'Leave a test blank if it was not performed. Reference values are general; compare them with your laboratory\'s standards.',
+      newPatient: 'New patient', msgNew: 'Ready for a new patient.',
       save: 'Save report', clear: 'Clear form', copy: 'Copy report', print: 'Save & print (A4)',
       msgPrintFail: 'Printing is blocked in this preview. Press Ctrl+P (⌘+P on Mac) in your full browser tab.',
       msgPrintHint: 'If no print window appears, open this link in Safari or Chrome and use Share / menu → Print → Save as PDF.',
@@ -386,6 +389,7 @@
     $('#t-note').textContent = d.note;
     $('#saveBtn').textContent = d.save;
     $('#clearBtn').textContent = d.clear;
+    $('#newBtn').textContent = d.newPatient;
     $('#printBtn').textContent = d.print;
     $('#copyPreview').textContent = d.copy;
     document.querySelectorAll('.lang button').forEach(function (b) {
@@ -725,6 +729,20 @@
     $('#preview').classList.add('hidden');
     $('#previewActions').classList.add('hidden');
     setMsg(T().msgCleared);
+  });
+
+  // New patient: clears the patient details and results, ready for the next person.
+  $('#newBtn').addEventListener('click', function () {
+    document.forms.patient.reset();
+    setSex('');
+    document.querySelectorAll('#rows input, #rows select').forEach(function (el) { el.value = ''; });
+    $('#showPatient').checked = true;
+    refreshAll();
+    ddClose();
+    $('#preview').classList.add('hidden');
+    $('#previewActions').classList.add('hidden');
+    setMsg(T().msgNew);
+    $('[name="name"]').focus();
   });
 
   $('#copyPreview').addEventListener('click', function () {
