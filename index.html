@@ -62,6 +62,7 @@
   .unit{color:var(--muted);font-size:13px;margin-left:6px;white-space:nowrap}
   .num{display:flex;align-items:center}
   .num input{max-width:130px}
+  .num input.bad{border-color:var(--bad);background:var(--badbg)}
   .st{white-space:nowrap}
   .badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.4;white-space:nowrap}
   .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
@@ -74,7 +75,8 @@
   button.danger{color:var(--bad)}
   button:hover{background:#f5f8fa;border-color:#b8c2cf}
   button.primary:hover{background:#0b5a75;border-color:#0b5a75}
-  button.danger:hover{background:var(--badbg);border-color:#f0b8b2}
+  button.danger:hover,button.danger.arm{background:var(--badbg);border-color:#f0b8b2}
+  button.danger.arm{font-weight:600}
   button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
   tbody tr:not(.grp):hover td{background:#fafcfd}
   input:hover{border-color:#c4cbd7}
@@ -221,6 +223,7 @@
       view: 'មើល', del: 'លុប', none: 'មិនទាន់មានរបាយការណ៍ដែលបានរក្សាទុក។',
       analyses: 'ការធ្វើតេស្ត', noName: 'គ្មានឈ្មោះ',
       msgNameReq: 'សូមបញ្ចូលឈ្មោះអ្នកជំងឺ។', msgNoResult: 'សូមបញ្ចូលលទ្ធផលយ៉ាងហោចណាស់មួយ។',
+      msgBadNum: 'សូមបញ្ចូលលេខឲ្យត្រឹមត្រូវ។', msgAlready: 'របាយការណ៍នេះបានរក្សាទុករួចហើយ។', delConfirm: 'ចុចម្ដងទៀតដើម្បីលុប',
       msgSaved: 'បានរក្សាទុករបាយការណ៍។', msgSaveFail: 'មិនអាចរក្សាទុកក្នុងកម្មវិធីរុករកនេះបានទេ។ សូមប្រើ «ចម្លងរបាយការណ៍»។',
       msgCleared: 'បានសម្អាតទម្រង់។', msgShown: 'បានបង្ហាញរបាយការណ៍ខាងក្រោម។', msgDeleted: 'បានលុបរបាយការណ៍។',
       msgCopied: 'បានចម្លងរបាយការណ៍។', msgCopyFail: 'មិនអាចចម្លងបានទេ។ សូមជ្រើសអត្ថបទ ហើយចម្លងដោយដៃ។',
@@ -240,6 +243,7 @@
       view: 'View', del: 'Delete', none: 'No saved reports yet.',
       analyses: 'tests', noName: 'No name',
       msgNameReq: 'Please enter the patient\'s name.', msgNoResult: 'Please enter at least one result.',
+      msgBadNum: 'Please enter a valid number.', msgAlready: 'This report is already saved.', delConfirm: 'Tap again to delete',
       msgSaved: 'Report saved.', msgSaveFail: 'Could not save in this browser. Use "Copy report" instead.',
       msgCleared: 'Form cleared.', msgShown: 'Report shown below.', msgDeleted: 'Report deleted.',
       msgCopied: 'Report copied.', msgCopyFail: 'Copying is not available. Select the text and copy it manually.',
@@ -323,6 +327,9 @@
     high: 'bad', positive: 'bad' };
 
   function num(v) { return parseFloat(String(v).replace(',', '.')); }
+  // A result for a numeric test must be a plain number such as 5, 5.2 or 5,2.
+  function isNum(v) { return /^(\d+([.,]\d*)?|[.,]\d+)$/.test(String(v).trim()); }
+  function badValue(t, v) { return t.type === 'num' && v !== '' && !isNum(v); }
 
   function range(v, min, max) {
     var n = num(v);
@@ -458,7 +465,8 @@
     var cell = $('[data-st="' + t.id + '"]');
     var v = input.value.trim();
     cell.innerHTML = '';
-    if (!v) return;
+    input.classList.toggle('bad', badValue(t, v));
+    if (!v || badValue(t, v)) return;
     var s = t.judge(v);
     cell.innerHTML = '<span class="badge ' + STATUS_CLASS[s] + '">' + T().st[s] + '</span>';
   }
@@ -551,14 +559,15 @@
   function readForm() {
     var f = document.forms.patient;
     var patient = { name: f.name.value.trim(), age: f.age.value.trim(), sex: getSex() };
-    var results = [];
+    var results = [], bad = [];
     TESTS.forEach(function (t) {
       var v = $('[name="' + t.id + '"]').value.trim();
-      if (!v) return;
+      if (badValue(t, v)) bad.push(t.id);
+      if (!v || badValue(t, v)) return;
       results.push({ id: t.id, group: t.group, name: t.name, value: v, unit: t.unit || (t.titer ? 'Titer' : ''),
         ref: t.ref, status: t.judge(v) });
     });
-    return { patient: patient, results: results, showPt: $('#showPatient').checked };
+    return { patient: patient, results: results, showPt: $('#showPatient').checked, bad: bad };
   }
 
   // Report laid out like a lab print-out: grouped sections, aligned colons, values and units.
@@ -614,7 +623,7 @@
     }).join('');
   }
 
-  var currentPreview = '';
+  var currentPreview = '', lastSaved = null;
 
   // Styled HTML version of the report (for screen and print); copy still uses plain text.
   function reportHtml(rep) {
@@ -670,9 +679,19 @@
   function saveReport() {
     var d = T(), rep = readForm();
     if (!rep.patient.name) { setMsg(d.msgNameReq); $('[name="name"]').focus(); return false; }
+    if (rep.bad.length) { setMsg(d.msgBadNum); $('[name="' + rep.bad[0] + '"]').focus(); return false; }
     if (!rep.results.length) { setMsg(d.msgNoResult); return false; }
+    delete rep.bad;
     var list = loadReports();
+    // Pressing Save (or Save & print) again without changes does not store a second copy.
+    var sig = JSON.stringify(rep);
+    if (lastSaved && lastSaved.sig === sig && list.some(function (r) { return r.id === lastSaved.id; })) {
+      setMsg(d.msgAlready);
+      showPreview(rep);
+      return true;
+    }
     rep.id = Date.now();
+    lastSaved = { sig: sig, id: rep.id };
     rep.savedAt = new Date().toISOString();
     list.unshift(rep);
     setMsg(storeReports(list) ? d.msgSaved : d.msgSaveFail);
@@ -727,6 +746,13 @@
       showPreview(rep);
       setMsg(T().msgShown);
       $('#preview').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else if (!btn.classList.contains('arm')) {
+      // First tap asks for a second tap, so a report is never deleted by accident.
+      btn.classList.add('arm');
+      btn.textContent = T().delConfirm;
+      setTimeout(function () {
+        if (btn.isConnected) { btn.classList.remove('arm'); btn.textContent = T().del; }
+      }, 4000);
     } else {
       storeReports(list.filter(function (r) { return r.id !== id; }));
       renderHistory();

@@ -1,6 +1,6 @@
 // Offline cache for the Laboratory app. Network first, so updates reach users
 // as soon as they are online; the cache is only used when the network fails.
-var CACHE = 'laboratory-v4';
+var CACHE = 'laboratory-v5';
 var ASSETS = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/splash.jpg'];
 
@@ -17,14 +17,21 @@ self.addEventListener('activate', function (e) {
 });
 
 self.addEventListener('fetch', function (e) {
-  if (e.request.method !== 'GET') return;
+  var req = e.request;
+  if (req.method !== 'GET' || !/^https?:/.test(req.url)) return;
   e.respondWith(
-    fetch(e.request).then(function (res) {
-      var copy = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+    fetch(req).then(function (res) {
+      // Keep good responses only (fonts from other sites come back as opaque).
+      if (res.ok || res.type === 'opaque') {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { return c.put(req, copy); }).catch(function () {});
+      }
       return res;
     }).catch(function () {
-      return caches.match(e.request).then(function (r) { return r || caches.match('./index.html'); });
+      return caches.match(req).then(function (r) {
+        // Only a page load falls back to the app itself; other files just fail.
+        return r || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error());
+      });
     })
   );
 });
