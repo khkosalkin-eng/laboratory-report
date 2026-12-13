@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratory · មន្ទីរពិសោធន៍</title>
-<meta name="claude:search" content="Laboratory results app in Khmer and English for entering and tracking lab tests: Widal O and H titers, IgG, IgM, dengue NS1, CRP, fasting glucose, uric acid and total cholesterol. Enter patient details, get automatic status, and save or copy reports in a lab-style serology layout. Bilingual interface with a language switch.">
+<meta name="claude:search" content="Laboratory results app in Khmer and English for entering and tracking lab tests: Widal O and H titers, dengue NS1, IgG and IgM, H. pylori, CRP, glycemia, uric acid and total cholesterol. Enter patient details, get automatic status, and save or copy reports in a lab-style serology layout. Bilingual interface with a language switch.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -25,16 +25,16 @@
   header h1{margin:0;font-size:18px;font-weight:700;letter-spacing:.005em}
   header p{margin:2px 0 0;opacity:.75;font-size:12.5px}
   .lang{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:3px;gap:3px}
-  .lang button{background:transparent;color:rgba(255,255,255,.85);border:0;border-radius:7px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .lang button{background:transparent;color:rgba(255,255,255,.85);border:0;border-radius:7px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;transition:background .15s,color .15s}
   .lang button.on{background:#fff;color:#0d3b4d;font-weight:600}
+  .lang button:not(.on):hover{background:rgba(255,255,255,.15)}
   main{max-width:960px;margin:22px auto;padding:0 16px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
   main>section{min-width:0}
   section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px 22px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
   h2{margin:0 0 14px;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:.01em;padding-bottom:10px;border-bottom:1px solid var(--line)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
   #patient{grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);align-items:end;gap:14px 12px}
-  #patient input,#patient select{height:34px;padding:6px 10px}
-  #patient input[type=checkbox]{height:auto;width:auto;margin:0}
+  #patient input{height:34px;padding:6px 10px}
   .sexbox{display:grid;gap:8px;font-size:13px;color:var(--muted)}
   .sexbox .chks{display:flex;flex-wrap:nowrap;gap:10px;align-items:center;min-height:34px}
   @media (max-width:640px){#patient .sexbox{grid-column:1/-1}}
@@ -43,18 +43,18 @@
   .sexbox .chk:has(input:checked){background:#e6f1f6;border-color:var(--brand);color:var(--brand);font-weight:600}
   .sexbox .chk:hover{border-color:#c4cbd7}
   label.chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
-  .sexbox input[type=checkbox]{width:16px!important;height:16px!important;margin:0;padding:0;flex:none}
-  @media (max-width:640px){#patient{gap:10px 8px;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr)}#patient input,#patient select{height:34px;padding:6px 8px}}
+  #patient .sexbox input{width:16px;height:16px;margin:0;padding:0;flex:none}
+  @media (max-width:640px){#patient{gap:10px 8px;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr)}#patient input{height:34px;padding:6px 8px}}
   label{display:grid;gap:5px;font-size:13px;color:var(--muted)}
-  input,select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
-  input:focus,select:focus{outline:2px solid var(--brand);border-color:transparent}
+  input{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
+  input:focus{outline:2px solid var(--brand);border-color:transparent;box-shadow:0 0 0 3px rgba(15,107,140,.18)}
   table{width:100%;border-collapse:collapse}
   th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  td{padding-top:10px;padding-bottom:10px}
   th{font-size:12px;color:var(--muted);font-weight:600;background:#f7f9fb;border-bottom:1px solid var(--line)}
   thead th:first-child{border-top-left-radius:8px}
   thead th:last-child{border-top-right-radius:8px}
   tr.grp td{background:#eef4f8;color:#0d3b4d;font-weight:700;font-size:12.5px;letter-spacing:.04em;border-bottom:1px solid #d5e3ec;padding-top:10px;padding-bottom:10px}
-  .report tr.grp td{background:transparent}
   tr.grp.sub td{background:#fff;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;padding-top:16px;border-bottom:0}
   tr.sub-item td:first-child{padding-left:34px}
   .report tr.sub-item td:first-child{padding-left:26px}
@@ -77,15 +77,15 @@
   button.danger:hover{background:var(--badbg);border-color:#f0b8b2}
   button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
   tbody tr:not(.grp):hover td{background:#fafcfd}
-  input:hover,select:hover{border-color:#c4cbd7}
-  td{padding-top:10px;padding-bottom:10px}
+  input:hover{border-color:#c4cbd7}
   .msg{font-size:13px;color:var(--muted)}
   .list{display:grid;gap:8px}
-  .item{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+  .item{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;transition:box-shadow .15s,border-color .15s}
+  .item:hover{border-color:#c4d6df;box-shadow:0 3px 10px rgba(29,36,51,.06)}
   .item span{color:var(--muted);font-size:13px}
   .item .btns{display:flex;gap:6px}
   .empty{color:var(--muted);font-size:14px}
-  html.en,html.en body,html.en input,html.en select,html.en button,html.en .report{font-family:Arial,Helvetica,"Liberation Sans",sans-serif}
+  html.en body,html.en input,html.en button{font-family:Arial,Helvetica,"Liberation Sans",sans-serif}
   label.inline{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--ink);font-size:14px}
   label.inline input{width:auto;margin:0}
   .report{background:#fff;border:1px solid var(--line);border-top:3px solid #0d3b4d;border-radius:10px;padding:24px 26px;margin-top:14px;color:#1d2433;font-size:14px;overflow-x:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -100,16 +100,12 @@
   .report td{padding:8px;border-bottom:1px solid #edf0f4;vertical-align:middle}
   .report td .u{color:var(--muted);font-size:12px;margin-left:3px}
   .report td.ref{color:var(--muted);font-size:13px}
-  .rp-foot{margin-top:18px;font-size:11px;color:var(--muted)}
   .hidden{display:none}
   .note{font-size:12px;color:var(--muted);margin-top:10px}
   #splash{position:fixed;inset:0;z-index:200;background:#0d3b4d;transition:opacity .45s ease,visibility .45s;opacity:1}
   #splash img{width:100%;height:100%;object-fit:cover;display:block}
   #splash.done{opacity:0;visibility:hidden;pointer-events:none}
-  input[type=checkbox],input[type=radio]{accent-color:var(--brand)}
-  html{color-scheme:light}
-  select{color-scheme:light;background-color:#fff;color:var(--ink);padding-right:34px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236b7385' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
-  select option{background:#fff;color:var(--ink)}
+  input[type=checkbox]{accent-color:var(--brand)}
   /* Custom result picker (replaces the system dropdown in the results table). */
   .dd{position:relative;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236b7385' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
   .dd-native{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
@@ -120,8 +116,8 @@
   .dd-val.empty{color:var(--muted);font-weight:400}
   .dd-menu{position:fixed;z-index:50;max-height:300px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(16,24,40,.18);padding:6px}
   .dd-menu[hidden]{display:none}
-  .dd-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:8px;background:transparent;font-size:15px;font-weight:400;color:var(--ink);text-align:left;box-shadow:none}
-  .dd-item:hover{background:#f1f6f9;border:0;transform:none;box-shadow:none}
+  .dd-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:8px;background:transparent;font-size:15px;font-weight:400;color:var(--ink);text-align:left}
+  .dd-item:hover{background:#f1f6f9}
   .dd-item.on{color:var(--brand);font-weight:600;background:#e9f3f7}
   .dd-item.on::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);flex:none}
   .dd-item:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
@@ -132,11 +128,6 @@
   .seg-btn.on[data-kind=neg]{background:var(--okbg);border-color:#9fd4b3;color:var(--ok);font-weight:600}
   .seg-btn.on[data-kind=pos]{background:var(--badbg);border-color:#f0b8b2;color:var(--bad);font-weight:600}
   .seg-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-  input:focus,select:focus{box-shadow:0 0 0 3px rgba(15,107,140,.18)}
-  .lang button{transition:background .15s,color .15s}
-  .lang button:not(.on):hover{background:rgba(255,255,255,.15)}
-  .item{transition:box-shadow .15s,border-color .15s}
-  .item:hover{border-color:#c4d6df;box-shadow:0 3px 10px rgba(29,36,51,.06)}
   @media (max-width:640px){th:nth-child(3),td:nth-child(3){display:none}}
   @page{size:A4;margin:15mm}
   @media print{
@@ -147,11 +138,8 @@
     main>section:has(#preview:not(.hidden))>*:not(#preview){display:none !important}
     #preview:not(.hidden){display:block !important;border:0;padding:0;margin:0;font-size:10.5pt;overflow:visible}
     .rp-title{font-size:17pt}
-    .rp-pt{font-size:10.5pt}
+    .rp-pt{font-size:10.5pt;background:none}
     .report th,.report td{padding:5px 6px}
-    .report{box-shadow:none;border-top-width:3px}
-    .rp-pt{background:none}
-    .badge{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 </style>
 </head>
@@ -224,12 +212,10 @@
     km: {
       title: 'មន្ទីរពិសោធន៍', sub: 'ប្រព័ន្ធបញ្ចូល និងតាមដានលទ្ធផលការធ្វើតេស្ត',
       patient: 'Patient information · ព័ត៌មានអ្នកជំងឺ', results: 'Test results · លទ្ធផលការធ្វើតេស្ត', history: 'Saved reports · ប្រវត្តិរបាយការណ៍',
-      name: 'ឈ្មោះពេញ *', pid: 'លេខសម្គាល់', age: 'អាយុ (ឆ្នាំ)', sex: 'ភេទ', date: 'កាលបរិច្ឆេទ', showPt: 'បង្ហាញព័ត៌មានអ្នកជំងឺក្នុងរបាយការណ៍ (ព្រីន)',
-      sexOpts: [['', '—'], ['M', 'ប្រុស'], ['F', 'ស្រី']],
+      name: 'ឈ្មោះពេញ *', age: 'អាយុ (ឆ្នាំ)', sex: 'ភេទ', showPt: 'បង្ហាញព័ត៌មានអ្នកជំងឺក្នុងរបាយការណ៍ (ព្រីន)',
       test: 'Test · ការធ្វើតេស្ត', result: 'Result · លទ្ធផល', ref: 'Reference · តម្លៃយោង', status: 'Status · ស្ថានភាព',
       note: 'ទុកចន្លោះទទេសម្រាប់ការធ្វើតេស្តដែលមិនបានធ្វើ។ តម្លៃយោងជាតម្លៃទូទៅ សូមប្រៀបធៀបជាមួយស្តង់ដារមន្ទីរពិសោធន៍របស់អ្នក។',
       save: 'រក្សាទុករបាយការណ៍', clear: 'សម្អាតទម្រង់', copy: 'ចម្លងរបាយការណ៍', print: 'រក្សាទុក និងព្រីន (A4)',
-     
       msgPrintFail: 'ព្រីនមិនដំណើរការក្នុងទម្រង់មើលនេះទេ។ សូមចុច Ctrl+P (ឬ ⌘+P លើ Mac) នៅក្នុងកម្មវិធីរុករកពេញ។',
       msgPrintHint: 'បើមិនឃើញបង្អួចព្រីន សូមបើកតំណភ្ជាប់ក្នុង Safari ឬ Chrome ហើយប្រើ Share / ម៉ឺនុយ → Print → Save as PDF។',
       view: 'មើល', del: 'លុប', none: 'មិនទាន់មានរបាយការណ៍ដែលបានរក្សាទុក។',
@@ -239,14 +225,13 @@
       msgCleared: 'បានសម្អាតទម្រង់។', msgShown: 'បានបង្ហាញរបាយការណ៍ខាងក្រោម។', msgDeleted: 'បានលុបរបាយការណ៍។',
       msgCopied: 'បានចម្លងរបាយការណ៍។', msgCopyFail: 'មិនអាចចម្លងបានទេ។ សូមជ្រើសអត្ថបទ ហើយចម្លងដោយដៃ។',
       report: 'LABORATORY TEST REPORT · របាយការណ៍ការធ្វើតេស្តមន្ទីរពិសោធន៍', noResults: '(គ្មានលទ្ធផលដែលបានបញ្ចូល)',
-      rId: 'លេខសម្គាល់', rAge: 'Age / Sex · អាយុ / ភេទ', rDate: 'កាលបរិច្ឆេទ', rPatient: 'Patient · អ្នកជំងឺ', rSex: {M: 'ប្រុស', F: 'ស្រី', '': '—'},
+      rAge: 'Age / Sex · អាយុ / ភេទ', rPatient: 'Patient · អ្នកជំងឺ', rSex: {M: 'ប្រុស', F: 'ស្រី', '': '—'},
       st: { normal: 'ធម្មតា', low: 'ទាប', high: 'ខ្ពស់', borderline: 'ខ្ពស់ល្មម', positive: 'វិជ្ជមាន', negative: 'អវិជ្ជមាន', doubtful: 'សង្ស័យ', weak: 'ខ្សោយ' }
     },
     en: {
       title: 'Laboratory', sub: 'Entry and tracking of laboratory test results',
       patient: 'Patient information', results: 'Test results', history: 'Saved reports',
-      name: 'Full name *', pid: 'ID / file no.', age: 'Age (years)', sex: 'Sex', date: 'Collection date', showPt: 'Show patient information on the report (printed)',
-      sexOpts: [['', '—'], ['M', 'Male'], ['F', 'Female']],
+      name: 'Full name *', age: 'Age (years)', sex: 'Sex', showPt: 'Show patient information on the report (printed)',
       test: 'Test', result: 'Result', ref: 'Reference value', status: 'Status',
       note: 'Leave a test blank if it was not performed. Reference values are general; compare them with your laboratory\'s standards.',
       save: 'Save report', clear: 'Clear form', copy: 'Copy report', print: 'Save & print (A4)',
@@ -259,7 +244,7 @@
       msgCleared: 'Form cleared.', msgShown: 'Report shown below.', msgDeleted: 'Report deleted.',
       msgCopied: 'Report copied.', msgCopyFail: 'Copying is not available. Select the text and copy it manually.',
       report: 'LABORATORY TEST REPORT', noResults: '(No results entered)',
-      rId: 'ID', rAge: 'Age / Sex', rDate: 'Date', rPatient: 'Patient', rSex: {M: 'Male', F: 'Female', '': '—'},
+      rAge: 'Age / Sex', rPatient: 'Patient', rSex: {M: 'Male', F: 'Female', '': '—'},
       st: { normal: 'Normal', low: 'Low', high: 'High', borderline: 'Borderline high', positive: 'Positive', negative: 'Negative', doubtful: 'Doubtful', weak: 'Weak' }
     }
   };
@@ -275,9 +260,16 @@
     dengue: { km: 'Dengue · គ្រុនឈាម', en: 'Dengue' }
   };
 
+  function testById(id) {
+    return TESTS.filter(function (x) { return x.id === id; })[0];
+  }
   function subOf(r) {
-    var t = TESTS.filter(function (x) { return x.id === r.id; })[0];
+    var t = testById(r.id);
     return t ? (t.sub || null) : null;
+  }
+  function groupOf(r) {
+    var t = testById(r.id);
+    return r.group || (t && t.group);
   }
 
   // Test definitions, in display and report order.
@@ -285,11 +277,11 @@
     { id: 'widalO', group: 'sero', sub: 'widal', name: { km: 'Antigen O/TO', en: 'Antigen O/TO' }, type: 'select',
       options: ['1/20', '1/40', '1/80', '1/160', '1/320', '1/640', '1/1280'], titer: true,
       ref: { km: '≥ 1/160 = វិជ្ជមាន', en: '≥ 1/160 = positive' },
-      judge: function (v) { return titerStatus(v); } },
+      judge: titerStatus },
     { id: 'widalH', group: 'sero', sub: 'widal', name: { km: 'Antigen H/TH', en: 'Antigen H/TH' }, type: 'select',
       options: ['1/20', '1/40', '1/80', '1/160', '1/320', '1/640', '1/1280'], titer: true,
       ref: { km: '≥ 1/160 = វិជ្ជមាន', en: '≥ 1/160 = positive' },
-      judge: function (v) { return titerStatus(v); } },
+      judge: titerStatus },
     { id: 'ns1', group: 'sero', sub: 'dengue', name: { km: 'NS1 antigen', en: 'NS1 antigen' }, type: 'select',
       options: ['Reaction Negative', 'Reaction Positive'], ref: { km: 'អវិជ្ជមាន', en: 'Reaction Negative' },
       judge: function (v) { return /Positive/.test(v) ? 'positive' : 'negative'; } },
@@ -304,7 +296,8 @@
       judge: function (v) { return v === 'Positive' ? 'positive' : 'negative'; } },
     { id: 'crp', group: 'sero', name: { km: 'C-Reactive Protein (CRP)', en: 'C-Reactive Protein (CRP)' }, type: 'num', unit: 'mg/dL',
       ref: { km: '0.0 – 6.0 mg/dL', en: '0.0 – 6.0 mg/dL' },
-      judge: function (v) { return range(v, 0.0, 6.0); } },    { id: 'glyc', group: 'bio', name: { km: 'Glycemia (ជាតិស្ករក្នុងឈាម)', en: 'Glycemia' }, type: 'num', unit: 'mg/dL',
+      judge: function (v) { return range(v, 0.0, 6.0); } },
+    { id: 'glyc', group: 'bio', name: { km: 'Glycemia (ជាតិស្ករក្នុងឈាម)', en: 'Glycemia' }, type: 'num', unit: 'mg/dL',
       ref: { km: '80–99 ល្អ · 100–125 ធម្មតា (ត្រៀមលើស) · លើ 125 លើស mg/dL (មុនអាហារ)', en: '80–99 ideal · 100–125 normal (pre-high, caution) · over 125 high mg/dL (fasting)' },
       judge: function (v) {
         var n = num(v);
@@ -357,8 +350,7 @@
 
   function pad(s, n) { s = String(s); while (s.length < n) s += ' '; return s; }
 
-  // Friendly label for a select option (values stay in English for storage).
-  // Result values stay in English (Positive / Negative / Doubtful) in both languages.
+  // Result values are shown in English (Positive / Negative / Doubtful) in both languages.
   function labelFor(o) {
     return String(o).replace(/^Reaction /, '');
   }
@@ -377,8 +369,8 @@
     $('#l-age').textContent = d.age;
     $('#l-sex').textContent = d.sex;
     $('#l-show').textContent = d.showPt;
-    $('#l-sexM').textContent = d.sexOpts[1][1];
-    $('#l-sexF').textContent = d.sexOpts[2][1];
+    $('#l-sexM').textContent = d.rSex.M;
+    $('#l-sexF').textContent = d.rSex.F;
     $('#th-test').textContent = d.test;
     $('#th-result').textContent = d.result;
     $('#th-ref').textContent = d.ref;
@@ -396,21 +388,25 @@
     renderHistory();
   }
 
+  // Hidden <select> that holds the value behind the custom picker and the two-button choice.
+  function nativeSelect(t) {
+    return '<select name="' + t.id + '" class="dd-native" tabindex="-1" aria-hidden="true"><option value="">—</option>' +
+      t.options.map(function (o) { return '<option value="' + o + '">' + labelFor(o) + '</option>'; }).join('') + '</select>';
+  }
+
   // Two-option tests show two buttons instead of a dropdown.
   function segHtml(t) {
-    var sel = '<select name="' + t.id + '" class="dd-native" tabindex="-1" aria-hidden="true"><option value="">—</option>' +
-      t.options.map(function (o) { return '<option value="' + o + '">' + labelFor(o) + '</option>'; }).join('') + '</select>';
     var btns = t.options.map(function (o) {
       var kind = /Positive/.test(o) ? 'pos' : 'neg';
       return '<button type="button" class="seg-btn" data-kind="' + kind + '" data-v="' + o + '" aria-pressed="false">' + labelFor(o) + '</button>';
     }).join('');
-    return '<div class="seg">' + sel + btns + '</div>';
+    return '<div class="seg">' + nativeSelect(t) + btns + '</div>';
   }
 
   function buildRows() {
     var values = {};
     TESTS.forEach(function (t) {
-      var el = document.querySelector('[name="' + t.id + '"]');
+      var el = $('[name="' + t.id + '"]');
       if (el) values[t.id] = el.value;
     });
     var html = '', lastGroup = null, lastSub = null;
@@ -425,16 +421,15 @@
         lastSub = t.sub || null;
       }
       var control;
-      if (t.type === 'select') {
-        control = '<div class="dd"><select name="' + t.id + '" class="dd-native" tabindex="-1" aria-hidden="true"><option value="">—</option>' +
-          t.options.map(function (o) { return '<option value="' + o + '">' + labelFor(o) + '</option>'; }).join('') +
-          '</select>' +
+      if (t.type === 'select' && t.options.length === 2) {
+        control = segHtml(t);
+      } else if (t.type === 'select') {
+        control = '<div class="dd">' + nativeSelect(t) +
           '<button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="dd-val"></span></button>' +
           '<div class="dd-menu" role="listbox" hidden>' +
           '<button type="button" class="dd-item" role="option" data-v="">—</button>' +
           t.options.map(function (o) { return '<button type="button" class="dd-item" role="option" data-v="' + o + '">' + labelFor(o) + '</button>'; }).join('') +
           '</div></div>';
-        if (t.options.length === 2) control = segHtml(t);
       } else {
         control = '<div class="num"><input type="text" inputmode="decimal" name="' + t.id + '" placeholder="—">' +
           '<span class="unit">' + t.unit + '</span></div>';
@@ -444,28 +439,27 @@
     });
     $('#rows').innerHTML = html;
     TESTS.forEach(function (t) {
-      if (values[t.id] !== undefined) document.querySelector('[name="' + t.id + '"]').value = values[t.id];
+      if (values[t.id] !== undefined) $('[name="' + t.id + '"]').value = values[t.id];
     });
   }
 
   function getSex() {
-    if (document.querySelector('[name="sexM"]').checked) return 'M';
-    if (document.querySelector('[name="sexF"]').checked) return 'F';
+    if ($('[name="sexM"]').checked) return 'M';
+    if ($('[name="sexF"]').checked) return 'F';
     return '';
   }
   function setSex(v) {
-    document.querySelector('[name="sexM"]').checked = v === 'M';
-    document.querySelector('[name="sexF"]').checked = v === 'F';
+    $('[name="sexM"]').checked = v === 'M';
+    $('[name="sexF"]').checked = v === 'F';
   }
-  function currentSex() { return getSex(); }
 
   function refreshStatus(t) {
-    var input = document.querySelector('[name="' + t.id + '"]');
-    var cell = document.querySelector('[data-st="' + t.id + '"]');
+    var input = $('[name="' + t.id + '"]');
+    var cell = $('[data-st="' + t.id + '"]');
     var v = input.value.trim();
     cell.innerHTML = '';
     if (!v) return;
-    var s = t.judge(v, { sex: currentSex() });
+    var s = t.judge(v);
     cell.innerHTML = '<span class="badge ' + STATUS_CLASS[s] + '">' + T().st[s] + '</span>';
   }
 
@@ -559,11 +553,10 @@
     var patient = { name: f.name.value.trim(), age: f.age.value.trim(), sex: getSex() };
     var results = [];
     TESTS.forEach(function (t) {
-      var v = document.querySelector('[name="' + t.id + '"]').value.trim();
+      var v = $('[name="' + t.id + '"]').value.trim();
       if (!v) return;
-      var s = t.judge(v, { sex: patient.sex });
       results.push({ id: t.id, group: t.group, name: t.name, value: v, unit: t.unit || (t.titer ? 'Titer' : ''),
-        ref: t.ref, status: s });
+        ref: t.ref, status: t.judge(v) });
     });
     return { patient: patient, results: results, showPt: $('#showPatient').checked };
   }
@@ -581,10 +574,7 @@
     if (rep.showPt === false) lines.splice(2, 3);
     if (!rep.results.length) lines.push(d.noResults);
     ['sero', 'bio'].forEach(function (g) {
-      var group = rep.results.filter(function (r) {
-        var t = TESTS.filter(function (x) { return x.id === r.id; })[0];
-        return (r.group || (t && t.group)) === g;
-      });
+      var group = rep.results.filter(function (r) { return groupOf(r) === g; });
       if (!group.length) return;
       lines.push(tx(GROUPS[g]));
       lines.push(rule);
@@ -634,17 +624,13 @@
       [d.rAge, (p.age || '—') + ' / ' + (d.rSex[p.sex] || '—')]
     ];
     var html = '<div class="rp-title">' + escapeHtml(d.title) + '</div>' +
-      '<div class="rp-sub">' + escapeHtml(d.report) + '</div>' +
-      '<div class="rp-pt">' + cells.map(function (c) {
-        return '<b>' + escapeHtml(c[0]) + '</b><span>' + escapeHtml(c[1]) + '</span>';
-      }).join('') + '</div>';
-    if (rep.showPt === false) html = html.replace(/<div class="rp-pt">[\s\S]*?<\/div>/, '');
+      '<div class="rp-sub">' + escapeHtml(d.report) + '</div>';
+    if (rep.showPt !== false) html += '<div class="rp-pt">' + cells.map(function (c) {
+      return '<b>' + escapeHtml(c[0]) + '</b><span>' + escapeHtml(c[1]) + '</span>';
+    }).join('') + '</div>';
     if (!rep.results.length) html += '<p>' + escapeHtml(d.noResults) + '</p>';
     ['sero', 'bio'].forEach(function (g) {
-      var rows = rep.results.filter(function (r) {
-        var t = TESTS.filter(function (x) { return x.id === r.id; })[0];
-        return (r.group || (t && t.group)) === g;
-      });
+      var rows = rep.results.filter(function (r) { return groupOf(r) === g; });
       if (!rows.length) return;
       html += '<div class="rp-grp">' + escapeHtml(tx(GROUPS[g])) + '</div>' +
         '<table><thead><tr><th>' + escapeHtml(d.test) + '</th><th>' + escapeHtml(d.result) + '</th>' +
@@ -669,14 +655,7 @@
     $('#previewActions').classList.remove('hidden');
   }
 
-  function copyText(text, okMsg, failMsg) {
-    try {
-      navigator.clipboard.writeText(text).then(function () { setMsg(okMsg); },
-        function () { setMsg(failMsg); });
-    } catch (e) { setMsg(failMsg); }
-  }
-
-  document.querySelector('.lang').addEventListener('click', function (e) {
+  $('.lang').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-lang]');
     if (!b) return;
     lang = b.getAttribute('data-lang');
@@ -687,10 +666,11 @@
     setMsg('');
   });
 
-  $('#saveBtn').addEventListener('click', function () {
+  // Saves the form as a report; returns false (with a message) when it can't be saved yet.
+  function saveReport() {
     var d = T(), rep = readForm();
-    if (!rep.patient.name) { setMsg(d.msgNameReq); $('[name="name"]').focus(); return; }
-    if (!rep.results.length) { setMsg(d.msgNoResult); return; }
+    if (!rep.patient.name) { setMsg(d.msgNameReq); $('[name="name"]').focus(); return false; }
+    if (!rep.results.length) { setMsg(d.msgNoResult); return false; }
     var list = loadReports();
     rep.id = Date.now();
     rep.savedAt = new Date().toISOString();
@@ -698,14 +678,15 @@
     setMsg(storeReports(list) ? d.msgSaved : d.msgSaveFail);
     renderHistory();
     showPreview(rep);
-  });
+    return true;
+  }
+
+  $('#saveBtn').addEventListener('click', saveReport);
 
   $('#printBtn').addEventListener('click', function () {
-    var d = T(), rep = readForm();
-    if (!rep.patient.name) { setMsg(d.msgNameReq); $('[name="name"]').focus(); return; }
-    if (!rep.results.length) { setMsg(d.msgNoResult); return; }
+    var d = T();
     // One press saves the report to history, then opens the print dialog.
-    $('#saveBtn').click();
+    if (!saveReport()) return;
     $('#preview').scrollIntoView({ behavior: 'smooth', block: 'start' });
     // Let the report render before the print dialog takes a snapshot.
     requestAnimationFrame(function () {
@@ -728,7 +709,11 @@
   });
 
   $('#copyPreview').addEventListener('click', function () {
-    copyText(currentPreview, T().msgCopied, T().msgCopyFail);
+    var d = T();
+    try {
+      navigator.clipboard.writeText(currentPreview).then(function () { setMsg(d.msgCopied); },
+        function () { setMsg(d.msgCopyFail); });
+    } catch (e) { setMsg(d.msgCopyFail); }
   });
 
   $('#history').addEventListener('click', function (e) {
@@ -750,7 +735,7 @@
   });
 
   function onRowChange(e) {
-    var t = TESTS.filter(function (x) { return x.id === e.target.name; })[0];
+    var t = testById(e.target.name);
     if (t) refreshStatus(t);
   }
   $('#rows').addEventListener('input', onRowChange);
@@ -759,7 +744,7 @@
   document.forms.patient.addEventListener('change', function (e) {
     if (e.target.name === 'sexM' || e.target.name === 'sexF') {
       var other = e.target.name === 'sexM' ? 'sexF' : 'sexM';
-      if (e.target.checked) document.querySelector('[name="' + other + '"]').checked = false;
+      if (e.target.checked) $('[name="' + other + '"]').checked = false;
     }
     refreshAll();
   });
@@ -767,7 +752,7 @@
   applyLanguage();
 
   // Launch splash: shown briefly, then fades away.
-  var splash = document.getElementById('splash');
+  var splash = $('#splash');
   if (splash) {
     var hideSplash = function () { setTimeout(function () { splash.classList.add('done'); }, 900); };
     if (document.readyState === 'complete') hideSplash(); else window.addEventListener('load', hideSplash);
