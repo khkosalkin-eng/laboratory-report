@@ -19,7 +19,7 @@
   :root{--bg:#f4f6f9;--card:#fff;--ink:#1d2433;--muted:#6b7385;--line:#dfe3ea;--brand:#0f6b8c;--ok:#1d7a46;--okbg:#e4f5ea;--warn:#9a6700;--warnbg:#fff4d6;--bad:#b42318;--badbg:#fde8e6}
   *{box-sizing:border-box}
   body{margin:0;font-family:Inter,"Noto Sans Khmer",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
-  header{background:#0d3b4d;color:#fff;padding:14px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid #1690b5;position:relative;z-index:10}
+  header{background:#0d3b4d;color:#fff;padding:14px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid #1690b5}
   header .brand{display:flex;align-items:center;gap:14px}
   header .logo{width:44px;height:44px;border-radius:10px;background:#fff;padding:3px;object-fit:contain;flex:none}
   header h1{margin:0;font-size:18px;font-weight:700;letter-spacing:.005em}
@@ -28,40 +28,8 @@
   .lang button{background:transparent;color:rgba(255,255,255,.85);border:0;border-radius:7px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
   .lang button.on{background:#fff;color:#0d3b4d;font-weight:600}
   main{max-width:960px;margin:22px auto;padding:0 16px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-  main>section{min-width:0;position:relative}
+  main>section{min-width:0}
   section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px 22px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
-  #newBtn{position:absolute;top:16px;right:18px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--brand);border-color:#b9d6e2;background:#f3f8fb;z-index:1}
-  #newBtn:hover{background:#e6f1f6;border-color:var(--brand)}
-  #t-h-patient{padding-right:190px}
-  /* Two-step flow: 1 patient registration, 2 test results. */
-  .steps{display:flex;align-items:center;gap:10px;padding:2px 2px 0}
-  .step{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font-size:14px;font-weight:600}
-  .step .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#eef2f6;color:var(--muted);font-size:13px;font-weight:700}
-  .step.on{border-color:var(--brand);color:#0d3b4d;background:#f3f8fb}
-  .step.on .n{background:var(--brand);color:#fff}
-  .step.done .n{background:var(--okbg);color:var(--ok)}
-  .step:hover{background:#f5f8fa}
-  .step-line{flex:1;max-width:80px;height:2px;border-radius:2px;background:var(--line)}
-  .step-count{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--brand);color:#fff;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
-  .step-count[hidden]{display:none}
-  @media (max-width:640px){
-    .steps{gap:6px;align-items:stretch}
-    .step-line{display:none}
-    .step{flex:1 1 0;min-width:0;flex-direction:column;gap:4px;padding:8px 4px;border-radius:12px;font-size:12px;line-height:1.25;text-align:center;position:relative}
-    .step .n{width:24px;height:24px}
-    .step-count{position:absolute;top:4px;right:6px;min-width:18px;height:18px;font-size:10.5px;padding:0 5px}
-  }
-  .step-hidden{display:none}
-  .step-actions{justify-content:flex-end;border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
-  .step-actions .msg{order:-1;margin-right:auto}
-  #nextBtn{min-width:180px}
-  .ptbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;margin:0 0 16px;border:1px solid #d5e3ec;border-radius:10px;background:#f3f8fb}
-  .ptbar-info{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}
-  .ptbar-label{font-size:12px;color:var(--muted)}
-  .ptbar b{font-size:15px;color:#0d3b4d;overflow-wrap:anywhere}
-  #backBtn{padding:6px 12px;font-size:13px}
-  @media (max-width:640px){#nextBtn{width:100%}.step-actions .msg{order:1;width:100%;margin:0}}
-  @media (max-width:640px){#newBtn{position:static;display:block;width:100%;margin:0 0 14px;padding:9px 12px;font-size:14px}#t-h-patient{padding-right:0}}
   h2{margin:0 0 14px;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:.01em;padding-bottom:10px;border-bottom:1px solid var(--line)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
   #patient{grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);align-items:end;gap:14px 12px}
@@ -76,18 +44,6 @@
   .sexbox .chk:hover{border-color:#c4cbd7}
   label.chk{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
   .sexbox input[type=checkbox]{width:16px!important;height:16px!important;margin:0;padding:0;flex:none}
-  .pick{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-  .pick-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-  .pick-title{font-size:14px;font-weight:700;color:var(--ink)}
-  #pickAll{padding:5px 12px;font-size:13px}
-  .pick-grp{margin:0 0 10px}
-  .pick-gname{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin:0 0 6px}
-  .pick-list{display:flex;flex-wrap:wrap;gap:8px}
-  .pick-item{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s;max-width:100%}
-  .pick-item:has(input:checked){background:#e6f1f6;border-color:var(--brand);color:var(--brand);font-weight:600}
-  .pick-item input{width:16px!important;height:16px!important;margin:0;padding:0;flex:none}
-  .pick-count{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
-  tr.row-off{display:none}
   @media (max-width:640px){#patient{gap:10px 8px;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr)}#patient input,#patient select{height:34px;padding:6px 8px}}
   label{display:grid;gap:5px;font-size:13px;color:var(--muted)}
   input,select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
@@ -173,13 +129,9 @@
   .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:180px}
   .seg-btn{min-height:40px;padding:8px 10px;border:1px solid #cfd6e0;border-radius:10px;background:#fff;font-size:14px;font-weight:500;color:var(--ink);transition:background .15s,border-color .15s,color .15s}
   .seg-btn:hover{background:#f7f9fb;border-color:#b8c2cf}
-  button,.chk{-webkit-tap-highlight-color:transparent}
-  @media (hover:none){.seg-btn:hover{background:#fff;border-color:#cfd6e0}}
   .seg-btn.on[data-kind=neg]{background:var(--okbg);border-color:#9fd4b3;color:var(--ok);font-weight:600}
   .seg-btn.on[data-kind=pos]{background:var(--badbg);border-color:#f0b8b2;color:var(--bad);font-weight:600}
   .seg-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-  @media (max-width:420px){.seg{grid-template-columns:1fr}.num{flex-wrap:wrap;row-gap:2px}.num input{width:76px;max-width:76px;min-width:0}.unit{margin-left:4px;font-size:12px}}
-  @media (max-width:640px){.seg{min-width:0;gap:4px}.seg-btn{padding:8px 4px;font-size:13px}#rows td{padding-left:6px;padding-right:6px}tr.sub-item td:first-child{padding-left:18px}.dd-btn{padding-right:28px;background-position:right 8px center}}
   input:focus,select:focus{box-shadow:0 0 0 3px rgba(15,107,140,.18)}
   .lang button{transition:background .15s,color .15s}
   .lang button:not(.on):hover{background:rgba(255,255,255,.15)}
@@ -189,7 +141,7 @@
   @page{size:A4;margin:15mm}
   @media print{
     body{background:#fff}
-    #splash,header,.steps,main>section{display:none !important}
+    #splash,header,main>section{display:none !important}
     main{display:block;margin:0;padding:0}
     main>section:has(#preview:not(.hidden)){display:block !important;border:0;padding:0;margin:0}
     main>section:has(#preview:not(.hidden))>*:not(#preview){display:none !important}
@@ -220,16 +172,7 @@
 </header>
 
 <main>
-  <nav class="steps" aria-label="Steps">
-    <button type="button" class="step" data-step="1"><span class="n">1</span><span id="t-step1"></span></button>
-    <span class="step-line" aria-hidden="true"></span>
-    <button type="button" class="step" data-step="2"><span class="n">2</span><span id="t-step2"></span></button>
-    <span class="step-line" aria-hidden="true"></span>
-    <button type="button" class="step" data-step="3"><span class="n">3</span><span id="t-step3"></span><span class="step-count" id="histCount"></span></button>
-  </nav>
-
-  <section id="secPatient">
-    <button id="newBtn" type="button"></button>
+  <section>
     <h2 id="t-h-patient"></h2>
     <form id="patient" class="grid" autocomplete="off">
       <label><span id="l-name"></span>
@@ -246,21 +189,9 @@
       </div>
     </form>
     <label class="inline"><input type="checkbox" id="showPatient" checked><span id="l-show"></span></label>
-    <div class="pick" id="pickWrap">
-      <div class="pick-head"><span class="pick-title"><span id="t-pick"></span><span class="pick-count" id="pickCount"></span></span><button id="pickAll" type="button"></button></div>
-      <div id="testPick"></div>
-    </div>
-    <div class="actions step-actions">
-      <button class="primary" id="nextBtn" type="button"></button>
-      <span class="msg" id="msg1"></span>
-    </div>
   </section>
 
-  <section id="secTests">
-    <div class="ptbar">
-      <div class="ptbar-info"><span class="ptbar-label" id="t-ptbar"></span><b id="ptSum"></b></div>
-      <button id="backBtn" type="button"></button>
-    </div>
+  <section>
     <h2 id="t-h-results"></h2>
     <div style="overflow-x:auto">
       <table>
@@ -279,7 +210,7 @@
     <div class="actions hidden" id="previewActions"><button id="copyPreview" type="button"></button></div>
   </section>
 
-  <section id="secHistory">
+  <section>
     <h2 id="t-h-history"></h2>
     <div id="history" class="list"></div>
   </section>
@@ -297,11 +228,6 @@
       sexOpts: [['', '—'], ['M', 'ប្រុស'], ['F', 'ស្រី']],
       test: 'Test · ការធ្វើតេស្ត', result: 'Result · លទ្ធផល', ref: 'Reference · តម្លៃយោង', status: 'Status · ស្ថានភាព',
       note: 'ទុកចន្លោះទទេសម្រាប់ការធ្វើតេស្តដែលមិនបានធ្វើ។ តម្លៃយោងជាតម្លៃទូទៅ សូមប្រៀបធៀបជាមួយស្តង់ដារមន្ទីរពិសោធន៍របស់អ្នក។',
-      newPatient: 'New patient · អ្នកជំងឺថ្មី', msgNew: 'បានចាប់ផ្ដើមអ្នកជំងឺថ្មី។',
-      step1: 'Patient · អ្នកជំងឺ', step2: 'Tests · ការធ្វើតេស្ត', step3: 'Reports · របាយការណ៍',
-      next: 'Next · បន្ទាប់ →', back: '← Back · ត្រឡប់ក្រោយ', ptbar: 'Patient · អ្នកជំងឺ',
-      pick: 'Tests to perform · តេស្តដែលត្រូវធ្វើ', pickAll: 'Select all · ជ្រើសទាំងអស់', pickNone: 'Clear all · ដកចេញទាំងអស់',
-      msgNoTest: 'សូមជ្រើសរើសតេស្តយ៉ាងហោចណាស់មួយ។',
       save: 'រក្សាទុករបាយការណ៍', clear: 'សម្អាតទម្រង់', copy: 'ចម្លងរបាយការណ៍', print: 'រក្សាទុក និងព្រីន (A4)',
      
       msgPrintFail: 'ព្រីនមិនដំណើរការក្នុងទម្រង់មើលនេះទេ។ សូមចុច Ctrl+P (ឬ ⌘+P លើ Mac) នៅក្នុងកម្មវិធីរុករកពេញ។',
@@ -323,11 +249,6 @@
       sexOpts: [['', '—'], ['M', 'Male'], ['F', 'Female']],
       test: 'Test', result: 'Result', ref: 'Reference value', status: 'Status',
       note: 'Leave a test blank if it was not performed. Reference values are general; compare them with your laboratory\'s standards.',
-      newPatient: 'New patient', msgNew: 'Ready for a new patient.',
-      step1: 'Patient', step2: 'Tests', step3: 'Reports',
-      next: 'Next →', back: '← Back', ptbar: 'Patient',
-      pick: 'Tests to perform', pickAll: 'Select all', pickNone: 'Clear all',
-      msgNoTest: 'Please select at least one test.',
       save: 'Save report', clear: 'Clear form', copy: 'Copy report', print: 'Save & print (A4)',
       msgPrintFail: 'Printing is blocked in this preview. Press Ctrl+P (⌘+P on Mac) in your full browser tab.',
       msgPrintHint: 'If no print window appears, open this link in Safari or Chrome and use Share / menu → Print → Save as PDF.',
@@ -465,22 +386,12 @@
     $('#t-note').textContent = d.note;
     $('#saveBtn').textContent = d.save;
     $('#clearBtn').textContent = d.clear;
-    $('#newBtn').textContent = d.newPatient;
-    $('#t-step1').textContent = d.step1;
-    $('#t-step2').textContent = d.step2;
-    $('#t-step3').textContent = d.step3;
-    $('#nextBtn').textContent = d.next;
-    $('#backBtn').textContent = d.back;
-    $('#t-ptbar').textContent = d.ptbar;
-    $('#t-pick').textContent = d.pick;
-    updatePtSummary();
     $('#printBtn').textContent = d.print;
     $('#copyPreview').textContent = d.copy;
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-lang') === lang);
     });
     buildRows();
-    renderPick();
     refreshAll();
     renderHistory();
   }
@@ -505,12 +416,12 @@
     var html = '', lastGroup = null, lastSub = null;
     TESTS.forEach(function (t) {
       if (t.group !== lastGroup) {
-        html += '<tr class="grp" data-g="' + t.group + '"><td colspan="4">' + tx(GROUPS[t.group]) + '</td></tr>';
+        html += '<tr class="grp"><td colspan="4">' + tx(GROUPS[t.group]) + '</td></tr>';
         lastGroup = t.group;
         lastSub = null;
       }
       if (t.sub !== lastSub) {
-        if (t.sub) html += '<tr class="grp sub" data-g="' + t.group + '" data-s="' + t.sub + '"><td colspan="4">' + tx(SUBS[t.sub]) + '</td></tr>';
+        if (t.sub) html += '<tr class="grp sub"><td colspan="4">' + tx(SUBS[t.sub]) + '</td></tr>';
         lastSub = t.sub || null;
       }
       var control;
@@ -528,68 +439,14 @@
         control = '<div class="num"><input type="text" inputmode="decimal" name="' + t.id + '" placeholder="—">' +
           '<span class="unit">' + t.unit + '</span></div>';
       }
-      html += '<tr' + (t.sub ? ' class="sub-item"' : '') + ' data-id="' + t.id + '" data-g="' + t.group + '"' + (t.sub ? ' data-s="' + t.sub + '"' : '') + '><td><b>' + tx(t.name) + '</b></td><td>' + control + '</td><td>' + tx(t.ref) +
+      html += '<tr' + (t.sub ? ' class="sub-item"' : '') + '><td><b>' + tx(t.name) + '</b></td><td>' + control + '</td><td>' + tx(t.ref) +
         '</td><td class="st" data-st="' + t.id + '"></td></tr>';
     });
     $('#rows').innerHTML = html;
     TESTS.forEach(function (t) {
       if (values[t.id] !== undefined) document.querySelector('[name="' + t.id + '"]').value = values[t.id];
     });
-    applySelection();
   }
-
-  // Page 1 picks the tests; page 2 shows only those rows for entering results.
-  var selected = {};
-  function selCount() { return TESTS.filter(function (t) { return selected[t.id]; }).length; }
-  function renderPick() {
-    var html = '', lastGroup = null, lastSub = null, open = false;
-    TESTS.forEach(function (t) {
-      var head = null;
-      if (t.group !== lastGroup) { head = tx(GROUPS[t.group]); lastGroup = t.group; lastSub = null; }
-      if ((t.sub || null) !== lastSub) { if (t.sub) head = (head ? head + ' · ' : '') + tx(SUBS[t.sub]); lastSub = t.sub || null; }
-      if (head !== null) {
-        if (open) html += '</div></div>';
-        html += '<div class="pick-grp"><div class="pick-gname">' + head + '</div><div class="pick-list">';
-        open = true;
-      }
-      html += '<label class="pick-item"><input type="checkbox" data-pick="' + t.id + '"' + (selected[t.id] ? ' checked' : '') + '><span>' + tx(t.name) + '</span></label>';
-    });
-    if (open) html += '</div></div>';
-    $('#testPick').innerHTML = html;
-    updatePickAll();
-  }
-  function updatePickAll() {
-    var n = selCount(), d = T();
-    $('#pickAll').textContent = n === TESTS.length ? d.pickNone : d.pickAll;
-    $('#pickCount').textContent = '(' + n + '/' + TESTS.length + ')';
-  }
-  function applySelection() {
-    var rows = document.querySelectorAll('#rows tr');
-    rows.forEach(function (tr) {
-      var id = tr.getAttribute('data-id');
-      if (id) { tr.classList.toggle('row-off', !selected[id]); return; }
-      var g = tr.getAttribute('data-g'), s = tr.getAttribute('data-s');
-      var any = TESTS.some(function (t) { return selected[t.id] && t.group === g && (!s || t.sub === s); });
-      tr.classList.toggle('row-off', !any);
-    });
-  }
-  function setPicked(id, on) {
-    selected[id] = on;
-    if (!on) { var el = document.querySelector('#rows [name="' + id + '"]'); if (el) el.value = ''; }
-  }
-  $('#testPick').addEventListener('change', function (e) {
-    var id = e.target.getAttribute('data-pick');
-    if (!id) return;
-    setPicked(id, e.target.checked);
-    refreshAll(); applySelection(); updatePickAll();
-    $('#msg1').textContent = '';
-  });
-  $('#pickAll').addEventListener('click', function () {
-    var all = selCount() !== TESTS.length;
-    TESTS.forEach(function (t) { setPicked(t.id, all); });
-    renderPick(); refreshAll(); applySelection();
-    $('#msg1').textContent = '';
-  });
 
   function getSex() {
     if (document.querySelector('[name="sexM"]').checked) return 'M';
@@ -755,8 +612,6 @@
 
   function renderHistory() {
     var d = T(), list = loadReports(), box = $('#history');
-    var cnt = $('#histCount');
-    if (cnt) { cnt.textContent = list.length ? String(list.length) : ''; cnt.hidden = !list.length; }
     if (!list.length) { box.innerHTML = '<p class="empty">' + d.none + '</p>'; return; }
     box.innerHTML = list.map(function (rep) {
       var p = rep.patient;
@@ -862,74 +717,14 @@
   });
 
   $('#clearBtn').addEventListener('click', function () {
+    var sexVal = getSex();
+    document.forms.patient.reset();
+    setSex(sexVal);
     document.querySelectorAll('#rows input, #rows select').forEach(function (el) { el.value = ''; });
     refreshAll();
     $('#preview').classList.add('hidden');
     $('#previewActions').classList.add('hidden');
     setMsg(T().msgCleared);
-  });
-
-  // New patient: clears the patient details and results, ready for the next person.
-  $('#newBtn').addEventListener('click', function () {
-    document.forms.patient.reset();
-    setSex('');
-    document.querySelectorAll('#rows input, #rows select').forEach(function (el) { el.value = ''; });
-    $('#showPatient').checked = true;
-    selected = {};
-    renderPick(); applySelection();
-    refreshAll();
-    ddClose();
-    $('#preview').classList.add('hidden');
-    $('#previewActions').classList.add('hidden');
-    setMsg('');
-    goStep(1);
-    $('#msg1').textContent = T().msgNew;
-    $('[name="name"]').focus();
-  });
-
-  // Two-step flow: page 1 registers the patient, page 2 takes the test results.
-  function updatePtSummary(p) {
-    var d = T(), f = document.forms.patient;
-    p = p || { name: f.name.value.trim(), age: f.age.value.trim(), sex: getSex() };
-    var parts = [p.name || '—'];
-    if (p.age || p.sex) parts.push((p.age || '—') + ' / ' + (d.rSex[p.sex] || '—'));
-    $('#ptSum').textContent = parts.join(' · ');
-  }
-  function goStep(n) {
-    $('#secPatient').classList.toggle('step-hidden', n !== 1);
-    $('#secTests').classList.toggle('step-hidden', n !== 2);
-    $('#secHistory').classList.toggle('step-hidden', n !== 3);
-    document.querySelectorAll('.step').forEach(function (b) {
-      var s = Number(b.getAttribute('data-step'));
-      b.classList.toggle('on', s === n);
-      b.classList.toggle('done', n === 2 && s === 1);
-      if (s === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
-    });
-    ddClose();
-    if (n === 2) updatePtSummary();
-    window.scrollTo(0, 0);
-  }
-  function toTests() {
-    if (!document.forms.patient.name.value.trim()) {
-      $('#msg1').textContent = T().msgNameReq;
-      $('[name="name"]').focus();
-      return;
-    }
-    if (!selCount()) {
-      $('#msg1').textContent = T().msgNoTest;
-      $('#pickWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-    $('#msg1').textContent = '';
-    goStep(2);
-  }
-  $('#nextBtn').addEventListener('click', toTests);
-  $('#backBtn').addEventListener('click', function () { goStep(1); $('[name="name"]').focus(); });
-  document.querySelector('.steps').addEventListener('click', function (e) {
-    var b = e.target.closest('.step');
-    if (!b) return;
-    var s = b.getAttribute('data-step');
-    if (s === '2') toTests(); else goStep(Number(s));
   });
 
   $('#copyPreview').addEventListener('click', function () {
@@ -944,8 +739,6 @@
     var rep = list.filter(function (r) { return r.id === id; })[0];
     if (!rep) return;
     if (btn.getAttribute('data-act') === 'view') {
-      goStep(2);
-      updatePtSummary(rep.patient);
       showPreview(rep);
       setMsg(T().msgShown);
       $('#preview').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -972,7 +765,6 @@
   });
 
   applyLanguage();
-  goStep(1);
 
   // Launch splash: shown briefly, then fades away.
   var splash = document.getElementById('splash');
