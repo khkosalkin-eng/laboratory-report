@@ -19,7 +19,7 @@
   :root{--bg:#f4f6f9;--card:#fff;--ink:#1d2433;--muted:#6b7385;--line:#dfe3ea;--brand:#0f6b8c;--ok:#1d7a46;--okbg:#e4f5ea;--warn:#9a6700;--warnbg:#fff4d6;--bad:#b42318;--badbg:#fde8e6}
   *{box-sizing:border-box}
   body{margin:0;font-family:Inter,"Noto Sans Khmer",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
-  header{background:#0d3b4d;color:#fff;padding:14px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid #1690b5}
+  header{background:#0d3b4d;color:#fff;padding:14px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid #1690b5;position:relative;z-index:10}
   header .brand{display:flex;align-items:center;gap:14px}
   header .logo{width:44px;height:44px;border-radius:10px;background:#fff;padding:3px;object-fit:contain;flex:none}
   header h1{margin:0;font-size:18px;font-weight:700;letter-spacing:.005em}
@@ -28,8 +28,12 @@
   .lang button{background:transparent;color:rgba(255,255,255,.85);border:0;border-radius:7px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
   .lang button.on{background:#fff;color:#0d3b4d;font-weight:600}
   main{max-width:960px;margin:22px auto;padding:0 16px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-  main>section{min-width:0}
+  main>section{min-width:0;position:relative}
   section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px 22px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  #newBtn{position:absolute;top:16px;right:18px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--brand);border-color:#b9d6e2;background:#f3f8fb;z-index:1}
+  #newBtn:hover{background:#e6f1f6;border-color:var(--brand)}
+  #t-h-patient{padding-right:190px}
+  @media (max-width:640px){#newBtn{position:static;display:block;width:100%;margin:0 0 14px;padding:9px 12px;font-size:14px}#t-h-patient{padding-right:0}}
   h2{margin:0 0 14px;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:.01em;padding-bottom:10px;border-bottom:1px solid var(--line)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
   #patient{grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);align-items:end;gap:14px 12px}
@@ -173,6 +177,7 @@
 
 <main>
   <section>
+    <button id="newBtn" type="button"></button>
     <h2 id="t-h-patient"></h2>
     <form id="patient" class="grid" autocomplete="off">
       <label><span id="l-name"></span>
@@ -203,7 +208,6 @@
     <div class="actions">
       <button class="primary" id="saveBtn" type="button"></button>
       <button id="printBtn" type="button"></button>
-      <button id="newBtn" type="button"></button>
       <button id="clearBtn" type="button"></button>
       <span class="msg" id="msg"></span>
     </div>
